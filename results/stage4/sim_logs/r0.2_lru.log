@@ -1,0 +1,4 @@
+[32m[INFO]  12-08-2026 18:12:14 cli_reader_utils.c:262  (tid=127602294599424): calculating working set size...
+[0m[32m[INFO]  12-08-2026 18:12:14 cli_reader_utils.c:279  (tid=127602294599424): working set size: 301874 object 301874 byte
+[0m[32m[INFO]  12-08-2026 18:12:14 cli_parser.c:517  (tid=127602294599424): trace path: /root/seg2102/traces_local/cluster50_prefix1M.oracleGeneral.bin, trace_type ORACLE_GENERAL_TRACE, ofilepath cluster50_prefix1M.oracleGeneral.bin.cachesim, 12 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, lru, ignore object size
+[0m/root/seg2102/traces_local/cluster50_prefix1M.oracleGeneral.bin LRU cache size    60374,          1000000 req, miss ratio 0.5018, throughput 1.24 MQPS, promotion 498200

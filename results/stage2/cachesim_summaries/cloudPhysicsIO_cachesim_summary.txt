@@ -1,0 +1,14 @@
+/root/seg2102/external_baselines/Lazy-Promotions/simulator/data/cloudPhysicsIO.oracleGeneral.bin LRU cache size     4897,           113872 req, miss ratio 0.8049, throughput 0.74 MQPS, promotion 22215
+
+/root/seg2102/external_baselines/Lazy-Promotions/simulator/data/cloudPhysicsIO.oracleGeneral.bin FIFO cache size     4897,           113872 req, miss ratio 0.8054, throughput 0.88 MQPS, promotion 0
+
+/root/seg2102/external_baselines/Lazy-Promotions/simulator/data/cloudPhysicsIO.oracleGeneral.bin Clock-1-1-1-1.000000 cache size     4897,           113872 req, miss ratio 0.8044, throughput 0.71 MQPS, promotion 5131
+
+/root/seg2102/external_baselines/Lazy-Promotions/simulator/data/cloudPhysicsIO.oracleGeneral.bin RandomLRU-5 cache size     4897,           113872 req, miss ratio 0.8032, throughput 1.59 MQPS, promotion 0
+
+/root/seg2102/external_baselines/Lazy-Promotions/simulator/data/cloudPhysicsIO.oracleGeneral.bin RandomLRU-16 cache size     4897,           113872 req, miss ratio 0.8044, throughput 0.84 MQPS, promotion 0
+
+/root/seg2102/external_baselines/Lazy-Promotions/simulator/data/cloudPhysicsIO.oracleGeneral.bin DelayFR-1-0.050000 cache size     4897,           113872 req, miss ratio 0.8046, throughput 0.76 MQPS, promotion 3601
+
+/root/seg2102/external_baselines/Lazy-Promotions/simulator/data/cloudPhysicsIO.oracleGeneral.bin AGE-0.500000 cache size     4897,           113872 req, miss ratio 0.8043, throughput 0.80 MQPS, promotion 2833
+

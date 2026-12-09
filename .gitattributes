@@ -1,0 +1,4 @@
+# Keep LF everywhere: the patch, shell scripts and Tcl tests are used from Linux/WSL.
+* text=auto eol=lf
+*.png binary
+*.pdf binary

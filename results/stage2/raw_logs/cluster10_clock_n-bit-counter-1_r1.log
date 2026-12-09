@@ -1,0 +1,3 @@
+[32m[INFO]  12-08-2026 17:09:06 cli_parser.c:517  (tid=124683363049216): trace path: /mnt/c/Users/User/seg2102_dl/traces/cluster10.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath cluster10.oracleGeneral.zst.cachesim, 12 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, clock, eviction-params: n-bit-counter=1, ignore object size
+[0m/mnt/c/Users/User/seg2102_dl/traces/cluster10.oracleGeneral.zst Clock-1-1-1-1.000000 cache size   695612,        139150615 req, miss ratio 0.4999, throughput 1.10 MQPS, promotion 68863004
+wall=157.469048075

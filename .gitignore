@@ -1,0 +1,17 @@
+# Third-party code and data: used locally for reproduction only, never redistributed
+# (Lazy-Promotions paper is CC BY-NC-ND 4.0; simulator is GPLv3; traces are third-party datasets)
+external_baselines/
+/external_baselines/
+redis/
+traces/
+*.oracleGeneral*
+*.zst
+*.bin
+# Local build and Python artefacts
+_build/
+__pycache__/
+*.pyc
+.venv/
+*.rdb
+*.aof
+appendonlydir/

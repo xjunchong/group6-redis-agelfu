@@ -1,0 +1,36 @@
+/mnt/c/Users/User/seg2102_dl/traces/cluster50.oracleGeneral.zst FIFO cache size    26609,        139655585 req, miss ratio 0.5963, throughput 2.24 MQPS, promotion 0
+
+/mnt/c/Users/User/seg2102_dl/traces/cluster50.oracleGeneral.zst LRU cache size    26609,        139655585 req, miss ratio 0.5697, throughput 2.02 MQPS, promotion 60088681
+
+/mnt/c/Users/User/seg2102_dl/traces/cluster50.oracleGeneral.zst Clock-1-1-1-1.000000 cache size    26609,        139655585 req, miss ratio 0.5651, throughput 1.89 MQPS, promotion 49958216
+
+/mnt/c/Users/User/seg2102_dl/traces/cluster50.oracleGeneral.zst RandomLRU-4 cache size    26609,        139655585 req, miss ratio 0.5813, throughput 1.51 MQPS, promotion 0
+
+/mnt/c/Users/User/seg2102_dl/traces/cluster50.oracleGeneral.zst RandomLRU-4 cache size    26609,        139655585 req, miss ratio 0.5813, throughput 1.54 MQPS, promotion 0
+
+/mnt/c/Users/User/seg2102_dl/traces/cluster50.oracleGeneral.zst RandomLRU-4 cache size    26609,        139655585 req, miss ratio 0.5813, throughput 1.53 MQPS, promotion 0
+
+/mnt/c/Users/User/seg2102_dl/traces/cluster50.oracleGeneral.zst RandomLRU-5 cache size    26609,        139655585 req, miss ratio 0.5795, throughput 1.34 MQPS, promotion 0
+
+/mnt/c/Users/User/seg2102_dl/traces/cluster50.oracleGeneral.zst RandomLRU-5 cache size    26609,        139655585 req, miss ratio 0.5795, throughput 1.37 MQPS, promotion 0
+
+/mnt/c/Users/User/seg2102_dl/traces/cluster50.oracleGeneral.zst RandomLRU-5 cache size    26609,        139655585 req, miss ratio 0.5795, throughput 1.37 MQPS, promotion 0
+
+/mnt/c/Users/User/seg2102_dl/traces/cluster50.oracleGeneral.zst RandomLRU-8 cache size    26609,        139655585 req, miss ratio 0.5768, throughput 0.99 MQPS, promotion 0
+
+/mnt/c/Users/User/seg2102_dl/traces/cluster50.oracleGeneral.zst RandomLRU-8 cache size    26609,        139655585 req, miss ratio 0.5768, throughput 1.03 MQPS, promotion 0
+
+/mnt/c/Users/User/seg2102_dl/traces/cluster50.oracleGeneral.zst RandomLRU-8 cache size    26609,        139655585 req, miss ratio 0.5768, throughput 1.05 MQPS, promotion 0
+
+/mnt/c/Users/User/seg2102_dl/traces/cluster50.oracleGeneral.zst DelayFR-1-0.050000 cache size    26609,        139655585 req, miss ratio 0.5624, throughput 1.96 MQPS, promotion 17997469
+
+/mnt/c/Users/User/seg2102_dl/traces/cluster50.oracleGeneral.zst AGE-0.500000 cache size    26609,        139655585 req, miss ratio 0.5686, throughput 2.00 MQPS, promotion 21616226
+
+/mnt/c/Users/User/seg2102_dl/traces/cluster50.oracleGeneral.zst AGE-0.400000 cache size    26609,        139655585 req, miss ratio 0.5734, throughput 2.05 MQPS, promotion 18016843
+
+/mnt/c/Users/User/seg2102_dl/traces/cluster50.oracleGeneral.zst RandomLRU-16 cache size    26609,        139655585 req, miss ratio 0.5746, throughput 0.64 MQPS, promotion 0
+
+/mnt/c/Users/User/seg2102_dl/traces/cluster50.oracleGeneral.zst RandomLRU-16 cache size    26609,        139655585 req, miss ratio 0.5746, throughput 0.64 MQPS, promotion 0
+
+/mnt/c/Users/User/seg2102_dl/traces/cluster50.oracleGeneral.zst RandomLRU-16 cache size    26609,        139655585 req, miss ratio 0.5746, throughput 0.66 MQPS, promotion 0
+

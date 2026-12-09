@@ -1,0 +1,244 @@
+diff --git a/src/config.c b/src/config.c
+index 750daf7..fee7533 100644
+--- a/src/config.c
++++ b/src/config.c
+@@ -58,6 +58,7 @@ configEnum maxmemory_policy_enum[] = {
+     {"volatile-ttl",MAXMEMORY_VOLATILE_TTL},
+     {"allkeys-lru",MAXMEMORY_ALLKEYS_LRU},
+     {"allkeys-lfu",MAXMEMORY_ALLKEYS_LFU},
++    {"allkeys-agelfu",MAXMEMORY_ALLKEYS_AGELFU}, /* Group 6 */
+     {"allkeys-random",MAXMEMORY_ALLKEYS_RANDOM},
+     {"noeviction",MAXMEMORY_NO_EVICTION},
+     {NULL, 0}
+@@ -3184,6 +3185,9 @@ standardConfig static_configs[] = {
+     createIntConfig("replica-priority", "slave-priority", MODIFIABLE_CONFIG, 0, INT_MAX, server.slave_priority, 100, INTEGER_CONFIG, NULL, NULL),
+     createIntConfig("repl-diskless-sync-delay", NULL, MODIFIABLE_CONFIG, 0, INT_MAX, server.repl_diskless_sync_delay, 5, INTEGER_CONFIG, NULL, NULL),
+     createIntConfig("maxmemory-samples", NULL, MODIFIABLE_CONFIG, 1, INT_MAX, server.maxmemory_samples, 5, INTEGER_CONFIG, NULL, NULL),
++    /* Group 6: allkeys-agelfu knobs; 0 turns that component off (ablation). */
++    createIntConfig("agelfu-burst-window", NULL, MODIFIABLE_CONFIG, 0, INT_MAX, server.agelfu_burst_window, 1024, INTEGER_CONFIG, NULL, NULL),
++    createIntConfig("agelfu-age-factor", NULL, MODIFIABLE_CONFIG, 0, 100000, server.agelfu_age_factor, 50, INTEGER_CONFIG, NULL, NULL),
+     createIntConfig("maxmemory-eviction-tenacity", NULL, MODIFIABLE_CONFIG, 0, 100, server.maxmemory_eviction_tenacity, 10, INTEGER_CONFIG, NULL, NULL),
+     createIntConfig("timeout", NULL, MODIFIABLE_CONFIG, 0, INT_MAX, server.maxidletime, 0, INTEGER_CONFIG, NULL, NULL), /* Default client timeout: infinite */
+     createIntConfig("replica-announce-port", "slave-announce-port", MODIFIABLE_CONFIG, 0, 65535, server.slave_announce_port, 0, INTEGER_CONFIG, NULL, NULL),
+diff --git a/src/db.c b/src/db.c
+index f0f84b3..0699f3c 100644
+--- a/src/db.c
++++ b/src/db.c
+@@ -58,6 +58,33 @@ void updateLFU(robj *val) {
+     val->lru = (LFUGetTimeInMinutes()<<8) | counter;
+ }
+ 
++/* Group 6: allkeys-agelfu version of updateLFU().
++ * Burst filter (idea from Delayed FIFO-reinsertion, Chen et al. 2025): if this
++ * key was promoted fewer than agelfu-burst-window lookups ago, the hit is part
++ * of a burst, so its frequency counter is NOT increased. Unlike D-FR we still
++ * refresh the access time (ldt), so a key that is hit all the time never looks
++ * stale to the age guard. Lookup is O(1): slot = hash & (size-1). Two keys that
++ * share a slot overwrite each other; because the full 64-bit hash is compared,
++ * that can only cause an extra promotion, never a wrongly skipped one. */
++static void agelfuUpdate(robj *key, robj *val) {
++    unsigned long counter = LFUDecrAndReturn(val);   /* Apply time decay first. */
++    int burst = 0;
++    if (server.agelfu_burst_window > 0) {
++        uint64_t h = dictGenHashFunction(key->ptr, sdslen(key->ptr));
++        agelfuSlot *s = &server.agelfu_table[h & (AGELFU_TABLE_SIZE-1)];
++        if (s->key_hash == h &&
++            server.agelfu_req_id - s->last_seen_req_id <= (unsigned long long)server.agelfu_burst_window) {
++            burst = 1;
++        } else {
++            s->key_hash = h;                         /* Remember this promotion. */
++            s->last_seen_req_id = server.agelfu_req_id;
++        }
++    }
++    if (burst) server.stat_agelfu_skipped_promotions++;
++    else counter = LFULogIncr(counter);
++    val->lru = (LFUGetTimeInMinutes()<<8) | counter; /* Always refresh ldt. */
++}
++
+ /* Lookup a key for read or write operations, or return NULL if the key is not
+  * found in the specified DB. This function implements the functionality of
+  * lookupKeyRead(), lookupKeyWrite() and their ...WithFlags() variants.
+@@ -88,6 +115,8 @@ void updateLFU(robj *val) {
+ robj *lookupKey(redisDb *db, robj *key, int flags) {
+     dictEntry *de = dictFind(db->dict,key->ptr);
+     robj *val = NULL;
++    /* Group 6: the burst window counts every key lookup, hit or miss. */
++    if (server.maxmemory_policy == MAXMEMORY_ALLKEYS_AGELFU) server.agelfu_req_id++;
+     if (de) {
+         val = dictGetVal(de);
+         /* Forcing deletion of expired keys on a replica makes the replica
+@@ -118,7 +147,9 @@ robj *lookupKey(redisDb *db, robj *key, int flags) {
+             server.current_client->cmd->proc != touchCommand)
+             flags |= LOOKUP_NOTOUCH;
+         if (!hasActiveChildProcess() && !(flags & LOOKUP_NOTOUCH)){
+-            if (server.maxmemory_policy & MAXMEMORY_FLAG_LFU) {
++            if (server.maxmemory_policy == MAXMEMORY_ALLKEYS_AGELFU) {
++                agelfuUpdate(key, val);     /* Group 6 */
++            } else if (server.maxmemory_policy & MAXMEMORY_FLAG_LFU) {
+                 updateLFU(val);
+             } else {
+                 val->lru = LRU_CLOCK();
+diff --git a/src/evict.c b/src/evict.c
+index 11c29fc..4a3369d 100644
+--- a/src/evict.c
++++ b/src/evict.c
+@@ -143,9 +143,28 @@ void evictionPoolAlloc(void) {
+  * idle time are on the left, and keys with the higher idle time on the
+  * right. */
+ 
++/* Group 6: age-guard threshold in seconds for allkeys-agelfu (0 = guard off).
++ * Chen et al. (PVLDB 2025, AGE) use  factor * cache_size / miss_ratio  measured
++ * in requests: a fraction of how long a key normally survives in the cache.
++ * Redis keeps time in seconds, so we divide by the current request rate:
++ *     threshold = factor * keys / (miss_ratio * ops_per_sec)   seconds. */
++static unsigned long long agelfuAgeThreshold(void) {
++    if (server.maxmemory_policy != MAXMEMORY_ALLKEYS_AGELFU || server.agelfu_age_factor == 0)
++        return 0;
++    long long hits = server.stat_keyspace_hits, misses = server.stat_keyspace_misses;
++    long long ops = getInstantaneousMetric(STATS_METRIC_COMMAND);
++    if (misses == 0 || ops <= 0) return 0;  /* No misses or an idle server: nothing is stale. */
++    double miss_ratio = (double)misses / (double)(hits + misses);
++    double secs = (server.agelfu_age_factor / 100.0) *
++                  (double)dbTotalServerKeyCount() / (miss_ratio * (double)ops);
++    if (secs < AGELFU_MIN_AGE_SECS) return AGELFU_MIN_AGE_SECS;
++    return (unsigned long long)secs;
++}
++
+ void evictionPoolPopulate(int dbid, dict *sampledict, dict *keydict, struct evictionPoolEntry *pool) {
+     int j, k, count;
+     dictEntry *samples[server.maxmemory_samples];
++    unsigned long long age_threshold = agelfuAgeThreshold(); /* Group 6: once per round */
+ 
+     count = dictGetSomeKeys(sampledict,samples,server.maxmemory_samples);
+     for (j = 0; j < count; j++) {
+@@ -179,6 +198,13 @@ void evictionPoolPopulate(int dbid, dict *sampledict, dict *keydict, struct evic
+              * frequency subtracting the actual frequency to the maximum
+              * frequency of 255. */
+             idle = 255-LFUDecrAndReturn(o);
++            /* Group 6: a key idle for longer than the age threshold is stale.
++             * +256 puts it ahead of every non-stale key (whose score is <= 255),
++             * while stale keys stay ordered by frequency among themselves. */
++            if (age_threshold && LFUTimeElapsed(o->lru >> 8) >= age_threshold) {
++                idle += AGELFU_AGE_PENALTY;
++                server.stat_agelfu_age_penalties++;
++            }
+         } else if (server.maxmemory_policy == MAXMEMORY_VOLATILE_TTL) {
+             /* In this case the sooner the expire the better. */
+             idle = ULLONG_MAX - (long)dictGetVal(de);
+@@ -281,6 +307,11 @@ void evictionPoolPopulate(int dbid, dict *sampledict, dict *keydict, struct evic
+  * 16 bits. The returned time is suitable to be stored as LDT (last decrement
+  * time) for the LFU implementation. */
+ unsigned long LFUGetTimeInMinutes(void) {
++    /* Group 6: under allkeys-agelfu the same 16 bits count seconds, so the
++     * age guard can tell 5 s from 50 s. 65536 s is about 18.2 hours; one wrap
++     * is handled by LFUTimeElapsed(). Every other policy still uses minutes. */
++    if (server.maxmemory_policy == MAXMEMORY_ALLKEYS_AGELFU)
++        return server.unixtime & 65535;
+     return (server.unixtime/60) & 65535;
+ }
+ 
+@@ -319,7 +350,10 @@ uint8_t LFULogIncr(uint8_t counter) {
+ unsigned long LFUDecrAndReturn(robj *o) {
+     unsigned long ldt = o->lru >> 8;
+     unsigned long counter = o->lru & 255;
+-    unsigned long num_periods = server.lfu_decay_time ? LFUTimeElapsed(ldt) / server.lfu_decay_time : 0;
++    unsigned long period = server.lfu_decay_time;
++    /* Group 6: lfu-decay-time is in minutes; our clock counts seconds. */
++    if (server.maxmemory_policy == MAXMEMORY_ALLKEYS_AGELFU) period *= 60;
++    unsigned long num_periods = period ? LFUTimeElapsed(ldt) / period : 0;
+     if (num_periods)
+         counter = (num_periods > counter) ? 0 : counter - num_periods;
+     return counter;
+diff --git a/src/server.c b/src/server.c
+index e4477f8..f05e353 100644
+--- a/src/server.c
++++ b/src/server.c
+@@ -2506,6 +2506,8 @@ void resetServerStats(void) {
+     server.stat_total_eviction_exceeded_time = 0;
+     server.stat_last_eviction_exceeded_time = 0;
+     server.stat_keyspace_misses = 0;
++    server.stat_agelfu_skipped_promotions = 0; /* Group 6 */
++    server.stat_agelfu_age_penalties = 0;      /* Group 6 */
+     server.stat_keyspace_hits = 0;
+     server.stat_active_defrag_hits = 0;
+     server.stat_active_defrag_misses = 0;
+@@ -5916,6 +5918,8 @@ sds genRedisInfoString(dict *section_dict, int all_sections, int everything) {
+             "current_eviction_exceeded_time:%lld\r\n"
+             "keyspace_hits:%lld\r\n"
+             "keyspace_misses:%lld\r\n"
++            "agelfu_skipped_promotions:%lld\r\n"
++            "agelfu_age_penalties:%lld\r\n"
+             "pubsub_channels:%ld\r\n"
+             "pubsub_patterns:%lu\r\n"
+             "pubsubshard_channels:%lu\r\n"
+@@ -5971,6 +5975,8 @@ sds genRedisInfoString(dict *section_dict, int all_sections, int everything) {
+             current_eviction_exceeded_time / 1000,
+             server.stat_keyspace_hits,
+             server.stat_keyspace_misses,
++            server.stat_agelfu_skipped_promotions,
++            server.stat_agelfu_age_penalties,
+             dictSize(server.pubsub_channels),
+             dictSize(server.pubsub_patterns),
+             dictSize(server.pubsubshard_channels),
+diff --git a/src/server.h b/src/server.h
+index aa60ffc..59c4555 100644
+--- a/src/server.h
++++ b/src/server.h
+@@ -575,6 +575,13 @@ typedef enum {
+ #define MAXMEMORY_ALLKEYS_LFU ((5<<8)|MAXMEMORY_FLAG_LFU|MAXMEMORY_FLAG_ALLKEYS)
+ #define MAXMEMORY_ALLKEYS_RANDOM ((6<<8)|MAXMEMORY_FLAG_ALLKEYS)
+ #define MAXMEMORY_NO_EVICTION (7<<8)
++/* Group 6 (SEG2102): allkeys-agelfu = allkeys-lfu + burst filter + age guard.
++ * It sets MAXMEMORY_FLAG_LFU, so every place that checks that flag treats it
++ * like allkeys-lfu (24-bit lru field = 16-bit time + 8-bit counter). */
++#define MAXMEMORY_ALLKEYS_AGELFU ((8<<8)|MAXMEMORY_FLAG_LFU|MAXMEMORY_FLAG_ALLKEYS)
++#define AGELFU_TABLE_SIZE 1024  /* Burst-filter slots (power of two). */
++#define AGELFU_AGE_PENALTY 256  /* Added to a stale key's eviction score (> 255). */
++#define AGELFU_MIN_AGE_SECS 2   /* Smallest age threshold: the clock ticks once per second. */
+ 
+ /* Units */
+ #define UNIT_SECONDS 0
+@@ -906,6 +913,13 @@ struct redisObject {
+     int refcount;
+     void *ptr;
+ };
++/* Group 6: allkeys-agelfu must not grow the per-key object header. */
++_Static_assert(sizeof(struct redisObject) == 16, "robj must stay 16 bytes");
++/* Group 6: one burst-filter slot (lives in the global server struct, not per key). */
++typedef struct agelfuSlot {
++    uint64_t key_hash;          /* 64-bit hash of the key last promoted in this slot */
++    uint64_t last_seen_req_id;  /* Value of server.agelfu_req_id at that promotion */
++} agelfuSlot;
+ 
+ /* The string name for an object's type as listed above
+  * Native types are checked against the OBJ_STRING, OBJ_LIST, OBJ_* defines,
+@@ -1652,6 +1666,8 @@ struct redisServer {
+     monotime stat_last_eviction_exceeded_time;  /* Timestamp of current eviction start, unit us */
+     long long stat_keyspace_hits;   /* Number of successful lookups of keys */
+     long long stat_keyspace_misses; /* Number of failed lookups of keys */
++    long long stat_agelfu_skipped_promotions; /* Group 6: counter increments skipped as bursts */
++    long long stat_agelfu_age_penalties;      /* Group 6: sampled keys found stale by the age guard */
+     long long stat_active_defrag_hits;      /* number of allocations moved */
+     long long stat_active_defrag_misses;    /* number of allocations scanned but not moved */
+     long long stat_active_defrag_key_hits;  /* number of keys with moved allocations */
+@@ -1918,6 +1934,11 @@ struct redisServer {
+     int maxmemory_eviction_tenacity;/* Aggressiveness of eviction processing */
+     int lfu_log_factor;             /* LFU logarithmic counter factor. */
+     int lfu_decay_time;             /* LFU counter decay factor. */
++    /* Group 6: allkeys-agelfu knobs and state (global, never per key). */
++    int agelfu_burst_window;        /* Burst window in key lookups; 0 = burst filter off */
++    int agelfu_age_factor;          /* Age factor in percent (50 = 0.5); 0 = age guard off */
++    unsigned long long agelfu_req_id; /* Logical clock: key lookups seen so far */
++    agelfuSlot agelfu_table[AGELFU_TABLE_SIZE]; /* Direct-mapped burst table, 16 KB */
+     long long proto_max_bulk_len;   /* Protocol bulk length maximum size. */
+     int oom_score_adj_values[CONFIG_OOM_COUNT];   /* Linux oom_score_adj configuration */
+     int oom_score_adj;                            /* If true, oom_score_adj is managed */
+@@ -3410,6 +3431,8 @@ size_t getSlaveKeyWithExpireCount(void);
+ void evictionPoolAlloc(void);
+ #define LFU_INIT_VAL 5
+ unsigned long LFUGetTimeInMinutes(void);
++unsigned long LFUTimeElapsed(unsigned long ldt);   /* Group 6: used before its definition */
++long long getInstantaneousMetric(int metric);      /* Group 6: read in evict.c */
+ uint8_t LFULogIncr(uint8_t value);
+ unsigned long LFUDecrAndReturn(robj *o);
+ #define EVICT_OK 0

@@ -1,0 +1,1 @@
+PASS: sizeof(robj)==16, LRU_BITS==24, agelfu_table==16384 bytes, table size power of two

@@ -1,0 +1,25 @@
+Cleanup: may take some time... OK
+Starting test server at port 21079
+[ready]: 3618
+Testing unit/agelfu
+=== (maxmemory external:skip needs:debug) Starting server 127.0.0.1:21111 ok
+[ok]: agelfu: policy and both knobs can be set at runtime (1 ms)
+[ok]: agelfu: burst hits skip the counter increment but keep ldt fresh (2109 ms)
+[ok]: agelfu: a key is promoted again once the burst window has passed (4 ms)
+[ok]: agelfu: burst-window 0 disables the burst filter (3 ms)
+[ok]: stock allkeys-lfu is unaffected (minute clock, no agelfu counters) (5 ms)
+[ok]: stock allkeys-lru is unaffected (1 ms)
+    allkeys-agelfu: evicted 306 penalties 781 old_alive 22 new_alive 300 fill_alive 222 corrupt 0
+[ok]: agelfu: age guard evicts stale formerly-hot keys, keeps hot keys, no corrupted values (5889 ms)
+    allkeys-lfu:    evicted 301 penalties 0 old_alive 300 new_alive 188 fill_alive 61 corrupt 0
+[ok]: stock allkeys-lfu keeps the stale keys in the same scenario (contrast) (5895 ms)
+[1/1 done]: unit/agelfu (14 seconds)
+
+                   The End
+
+Execution time of different units:
+  14 seconds - unit/agelfu
+
+\o/ All tests passed without errors!
+
+Cleanup: may take some time... OK

@@ -1,0 +1,410 @@
+calibration: {'empty': 929800, 'per_key': 171.16608, 'value_size': 100, 'redis': 'Redis server v=7.2.17 sha=83937c51:1 malloc=jemalloc-5.3.0 bits=64 build=c44e52ab1def324d'}
+[main 1/175] zipf0.8 random seed=1 ratio=0.1 hit=41.68% ops/s=102388 evicted=466034 corrupt=0 wall=7.8s
+[main 2/175] zipf0.8 lfu seed=1 ratio=0.1 hit=52.32% ops/s=102243 evicted=381551 corrupt=0 wall=7.8s
+[main 3/175] zipf0.8 lru5 seed=1 ratio=0.1 hit=42.11% ops/s=100204 evicted=462576 corrupt=0 wall=8.0s
+[main 4/175] zipf0.8 lru16 seed=1 ratio=0.1 hit=41.96% ops/s=95027 evicted=463739 corrupt=0 wall=8.4s
+[main 5/175] zipf0.8 agelfu seed=1 ratio=0.1 hit=53.09% ops/s=98755 evicted=375353 corrupt=0 wall=8.1s
+[main 6/175] zipf0.8 agelfu_age seed=1 ratio=0.1 hit=53.09% ops/s=101817 evicted=375394 corrupt=0 wall=7.9s
+[main 7/175] zipf0.8 agelfu_burst seed=1 ratio=0.1 hit=52.43% ops/s=101617 evicted=380609 corrupt=0 wall=7.9s
+[main 8/175] zipf0.8 lru5 seed=2 ratio=0.1 hit=42.02% ops/s=94781 evicted=463372 corrupt=0 wall=8.4s
+[main 9/175] zipf0.8 random seed=2 ratio=0.1 hit=41.66% ops/s=118625 evicted=466171 corrupt=0 wall=6.7s
+[main 10/175] zipf0.8 lfu seed=2 ratio=0.1 hit=52.45% ops/s=114039 evicted=380499 corrupt=0 wall=7.0s
+[main 11/175] zipf0.8 lru16 seed=2 ratio=0.1 hit=41.61% ops/s=107130 evicted=466534 corrupt=0 wall=7.5s
+[main 12/175] zipf0.8 agelfu seed=2 ratio=0.1 hit=53.11% ops/s=114438 evicted=375171 corrupt=0 wall=7.0s
+[main 13/175] zipf0.8 agelfu_age seed=2 ratio=0.1 hit=53.04% ops/s=108624 evicted=375783 corrupt=0 wall=7.4s
+[main 14/175] zipf0.8 agelfu_burst seed=2 ratio=0.1 hit=52.42% ops/s=108479 evicted=380666 corrupt=0 wall=7.4s
+[main 15/175] zipf0.8 lru5 seed=3 ratio=0.1 hit=41.85% ops/s=104818 evicted=464643 corrupt=0 wall=7.6s
+[main 16/175] zipf0.8 lfu seed=3 ratio=0.1 hit=52.40% ops/s=105526 evicted=380885 corrupt=0 wall=7.6s
+[main 17/175] zipf0.8 random seed=3 ratio=0.1 hit=41.59% ops/s=108025 evicted=466750 corrupt=0 wall=7.4s
+[main 18/175] zipf0.8 lru16 seed=3 ratio=0.1 hit=41.88% ops/s=95399 evicted=464391 corrupt=0 wall=8.4s
+[main 19/175] zipf0.8 agelfu seed=3 ratio=0.1 hit=53.17% ops/s=101227 evicted=374704 corrupt=0 wall=7.9s
+[main 20/175] zipf0.8 agelfu_age seed=3 ratio=0.1 hit=53.13% ops/s=99823 evicted=375038 corrupt=0 wall=8.0s
+[main 21/175] zipf0.8 agelfu_burst seed=3 ratio=0.1 hit=52.42% ops/s=115022 evicted=380743 corrupt=0 wall=7.0s
+[main 22/175] zipf0.8 lru5 seed=4 ratio=0.1 hit=42.03% ops/s=111248 evicted=463219 corrupt=0 wall=7.2s
+[main 23/175] zipf0.8 lfu seed=4 ratio=0.1 hit=52.59% ops/s=115065 evicted=379312 corrupt=0 wall=7.0s
+[main 24/175] zipf0.8 random seed=4 ratio=0.1 hit=41.82% ops/s=118506 evicted=464904 corrupt=0 wall=6.8s
+[main 25/175] zipf0.8 lru16 seed=4 ratio=0.1 hit=41.94% ops/s=109427 evicted=463986 corrupt=0 wall=7.3s
+[main 26/175] zipf0.8 agelfu_age seed=4 ratio=0.1 hit=53.25% ops/s=117772 evicted=374061 corrupt=0 wall=6.8s
+[main 27/175] zipf0.8 agelfu seed=4 ratio=0.1 hit=53.27% ops/s=117589 evicted=373917 corrupt=0 wall=6.8s
+[main 28/175] zipf0.8 agelfu_burst seed=4 ratio=0.1 hit=52.53% ops/s=118263 evicted=379808 corrupt=0 wall=6.8s
+[main 29/175] zipf0.8 lru5 seed=5 ratio=0.1 hit=42.02% ops/s=113083 evicted=463327 corrupt=0 wall=7.1s
+[main 30/175] zipf0.8 random seed=5 ratio=0.1 hit=41.68% ops/s=112666 evicted=465960 corrupt=0 wall=7.1s
+[main 31/175] zipf0.8 lfu seed=5 ratio=0.1 hit=52.55% ops/s=108440 evicted=379639 corrupt=0 wall=7.4s
+[main 32/175] zipf0.8 lru16 seed=5 ratio=0.1 hit=41.91% ops/s=104080 evicted=464206 corrupt=0 wall=7.7s
+[main 33/175] zipf0.8 agelfu seed=5 ratio=0.1 hit=53.24% ops/s=105395 evicted=374090 corrupt=0 wall=7.6s
+[main 34/175] zipf0.8 agelfu_age seed=5 ratio=0.1 hit=53.16% ops/s=105283 evicted=374767 corrupt=0 wall=7.6s
+[main 35/175] zipf0.8 agelfu_burst seed=5 ratio=0.1 hit=52.42% ops/s=107836 evicted=380650 corrupt=0 wall=7.4s
+[main 36/175] zipf1.0 lru5 seed=1 ratio=0.1 hit=69.91% ops/s=119735 evicted=240266 corrupt=0 wall=6.7s
+[main 37/175] zipf1.0 lfu seed=1 ratio=0.1 hit=76.81% ops/s=128615 evicted=185643 corrupt=0 wall=6.2s
+[main 38/175] zipf1.0 agelfu seed=1 ratio=0.1 hit=77.24% ops/s=130010 evicted=182239 corrupt=0 wall=6.2s
+[main 39/175] zipf1.0 random seed=1 ratio=0.1 hit=69.11% ops/s=128245 evicted=246642 corrupt=0 wall=6.2s
+[main 40/175] zipf1.0 lru16 seed=1 ratio=0.1 hit=69.89% ops/s=122545 evicted=240338 corrupt=0 wall=6.5s
+[main 41/175] zipf1.0 agelfu_age seed=1 ratio=0.1 hit=77.25% ops/s=130036 evicted=182121 corrupt=0 wall=6.2s
+[main 42/175] zipf1.0 agelfu_burst seed=1 ratio=0.1 hit=76.78% ops/s=130248 evicted=185872 corrupt=0 wall=6.1s
+[main 43/175] zipf1.0 lru5 seed=2 ratio=0.1 hit=69.65% ops/s=123486 evicted=242350 corrupt=0 wall=6.5s
+[main 44/175] zipf1.0 lfu seed=2 ratio=0.1 hit=76.75% ops/s=127207 evicted=186157 corrupt=0 wall=6.3s
+[main 45/175] zipf1.0 random seed=2 ratio=0.1 hit=69.14% ops/s=117108 evicted=246380 corrupt=0 wall=6.8s
+[main 46/175] zipf1.0 agelfu seed=2 ratio=0.1 hit=77.25% ops/s=122649 evicted=182166 corrupt=0 wall=6.5s
+[main 47/175] zipf1.0 lru16 seed=2 ratio=0.1 hit=69.84% ops/s=117559 evicted=240878 corrupt=0 wall=6.8s
+[main 48/175] zipf1.0 agelfu_age seed=2 ratio=0.1 hit=77.27% ops/s=122511 evicted=181940 corrupt=0 wall=6.5s
+[main 49/175] zipf1.0 agelfu_burst seed=2 ratio=0.1 hit=76.69% ops/s=137485 evicted=186629 corrupt=0 wall=5.8s
+[main 50/175] zipf1.0 lru5 seed=3 ratio=0.1 hit=69.77% ops/s=137937 evicted=241427 corrupt=0 wall=5.8s
+[main 51/175] zipf1.0 lfu seed=3 ratio=0.1 hit=76.76% ops/s=138542 evicted=186030 corrupt=0 wall=5.8s
+[main 52/175] zipf1.0 random seed=3 ratio=0.1 hit=69.15% ops/s=140911 evicted=246253 corrupt=0 wall=5.7s
+[main 53/175] zipf1.0 lru16 seed=3 ratio=0.1 hit=69.52% ops/s=139826 evicted=243203 corrupt=0 wall=5.7s
+[main 54/175] zipf1.0 agelfu_age seed=3 ratio=0.1 hit=77.08% ops/s=146176 evicted=183482 corrupt=0 wall=5.5s
+[main 55/175] zipf1.0 agelfu seed=3 ratio=0.1 hit=77.07% ops/s=143075 evicted=183564 corrupt=0 wall=5.6s
+[main 56/175] zipf1.0 agelfu_burst seed=3 ratio=0.1 hit=76.74% ops/s=143816 evicted=186188 corrupt=0 wall=5.6s
+[main 57/175] zipf1.0 lru5 seed=4 ratio=0.1 hit=69.73% ops/s=143591 evicted=241665 corrupt=0 wall=5.6s
+[main 58/175] zipf1.0 lfu seed=4 ratio=0.1 hit=76.84% ops/s=147907 evicted=185403 corrupt=0 wall=5.4s
+[main 59/175] zipf1.0 random seed=4 ratio=0.1 hit=69.25% ops/s=146878 evicted=245450 corrupt=0 wall=5.4s
+[main 60/175] zipf1.0 lru16 seed=4 ratio=0.1 hit=69.82% ops/s=139333 evicted=241116 corrupt=0 wall=5.7s
+[main 61/175] zipf1.0 agelfu seed=4 ratio=0.1 hit=77.34% ops/s=138473 evicted=181401 corrupt=0 wall=5.8s
+[main 62/175] zipf1.0 agelfu_burst seed=4 ratio=0.1 hit=76.84% ops/s=143659 evicted=185375 corrupt=0 wall=5.6s
+[main 63/175] zipf1.0 agelfu_age seed=4 ratio=0.1 hit=77.32% ops/s=143245 evicted=181564 corrupt=0 wall=5.6s
+[main 64/175] zipf1.0 lru5 seed=5 ratio=0.1 hit=69.68% ops/s=146797 evicted=242149 corrupt=0 wall=5.4s
+[main 65/175] zipf1.0 lfu seed=5 ratio=0.1 hit=76.74% ops/s=149206 evicted=186195 corrupt=0 wall=5.4s
+[main 66/175] zipf1.0 random seed=5 ratio=0.1 hit=69.25% ops/s=147208 evicted=245465 corrupt=0 wall=5.4s
+[main 67/175] zipf1.0 lru16 seed=5 ratio=0.1 hit=69.57% ops/s=137624 evicted=242717 corrupt=0 wall=5.8s
+[main 68/175] zipf1.0 agelfu seed=5 ratio=0.1 hit=77.20% ops/s=142210 evicted=182519 corrupt=0 wall=5.6s
+[main 69/175] zipf1.0 agelfu_age seed=5 ratio=0.1 hit=77.17% ops/s=156739 evicted=182787 corrupt=0 wall=5.1s
+[main 70/175] zipf1.0 agelfu_burst seed=5 ratio=0.1 hit=76.78% ops/s=153979 evicted=185837 corrupt=0 wall=5.2s
+[main 71/175] phase lru5 seed=1 ratio=0.1 hit=69.34% ops/s=154046 evicted=244731 corrupt=0 wall=5.2s
+[main 72/175] phase lfu seed=1 ratio=0.1 hit=72.88% ops/s=157939 evicted=216994 corrupt=0 wall=5.1s
+[main 73/175] phase random seed=1 ratio=0.1 hit=68.93% ops/s=140218 evicted=248031 corrupt=0 wall=5.7s
+[main 74/175] phase lru16 seed=1 ratio=0.1 hit=69.47% ops/s=137909 evicted=243556 corrupt=0 wall=5.8s
+[main 75/175] phase agelfu_age seed=1 ratio=0.1 hit=74.79% ops/s=140570 evicted=201789 corrupt=0 wall=5.7s
+[main 76/175] phase agelfu seed=1 ratio=0.1 hit=74.90% ops/s=139548 evicted=200882 corrupt=0 wall=5.7s
+[main 77/175] phase agelfu_burst seed=1 ratio=0.1 hit=72.81% ops/s=140905 evicted=217590 corrupt=0 wall=5.7s
+[main 78/175] phase lru5 seed=2 ratio=0.1 hit=69.45% ops/s=146360 evicted=243823 corrupt=0 wall=5.5s
+[main 79/175] phase random seed=2 ratio=0.1 hit=68.90% ops/s=150999 evicted=248306 corrupt=0 wall=5.3s
+[main 80/175] phase lfu seed=2 ratio=0.1 hit=72.90% ops/s=148571 evicted=216837 corrupt=0 wall=5.4s
+[main 81/175] phase lru16 seed=2 ratio=0.1 hit=69.14% ops/s=152439 evicted=246150 corrupt=0 wall=5.2s
+[main 82/175] phase agelfu seed=2 ratio=0.1 hit=74.60% ops/s=156949 evicted=203293 corrupt=0 wall=5.1s
+[main 83/175] phase agelfu_age seed=2 ratio=0.1 hit=74.31% ops/s=159721 evicted=205576 corrupt=0 wall=5.0s
+[main 84/175] phase agelfu_burst seed=2 ratio=0.1 hit=72.87% ops/s=157149 evicted=217092 corrupt=0 wall=5.1s
+[main 85/175] phase lru5 seed=3 ratio=0.1 hit=69.35% ops/s=160175 evicted=244638 corrupt=0 wall=5.0s
+[main 86/175] phase lfu seed=3 ratio=0.1 hit=73.36% ops/s=162366 evicted=213182 corrupt=0 wall=4.9s
+[main 87/175] phase random seed=3 ratio=0.1 hit=68.87% ops/s=165367 evicted=248515 corrupt=0 wall=4.8s
+[main 88/175] phase lru16 seed=3 ratio=0.1 hit=69.14% ops/s=159683 evicted=246346 corrupt=0 wall=5.0s
+[main 89/175] phase agelfu seed=3 ratio=0.1 hit=74.33% ops/s=138912 evicted=205386 corrupt=0 wall=5.8s
+[main 90/175] phase agelfu_age seed=3 ratio=0.1 hit=74.50% ops/s=136931 evicted=204089 corrupt=0 wall=5.8s
+[main 91/175] phase agelfu_burst seed=3 ratio=0.1 hit=72.85% ops/s=133427 evicted=217237 corrupt=0 wall=6.0s
+[main 92/175] phase lru5 seed=4 ratio=0.1 hit=69.54% ops/s=132465 evicted=243185 corrupt=0 wall=6.0s
+[main 93/175] phase lfu seed=4 ratio=0.1 hit=72.87% ops/s=134900 evicted=217099 corrupt=0 wall=5.9s
+[main 94/175] phase random seed=4 ratio=0.1 hit=69.01% ops/s=136668 evicted=247464 corrupt=0 wall=5.9s
+[main 95/175] phase lru16 seed=4 ratio=0.1 hit=69.41% ops/s=130381 evicted=244351 corrupt=0 wall=6.1s
+[main 96/175] phase agelfu seed=4 ratio=0.1 hit=74.63% ops/s=135173 evicted=203025 corrupt=0 wall=5.9s
+[main 97/175] phase agelfu_age seed=4 ratio=0.1 hit=74.80% ops/s=128702 evicted=201721 corrupt=0 wall=6.2s
+[main 98/175] phase agelfu_burst seed=4 ratio=0.1 hit=72.84% ops/s=129904 evicted=217302 corrupt=0 wall=6.2s
+[main 99/175] phase lru5 seed=5 ratio=0.1 hit=69.50% ops/s=132302 evicted=243653 corrupt=0 wall=6.0s
+[main 100/175] phase lfu seed=5 ratio=0.1 hit=72.76% ops/s=134043 evicted=218000 corrupt=0 wall=6.0s
+[main 101/175] phase random seed=5 ratio=0.1 hit=68.86% ops/s=143223 evicted=248623 corrupt=0 wall=5.6s
+[main 102/175] phase lru16 seed=5 ratio=0.1 hit=69.18% ops/s=138426 evicted=246066 corrupt=0 wall=5.8s
+[main 103/175] phase agelfu_age seed=5 ratio=0.1 hit=74.49% ops/s=141274 evicted=204116 corrupt=0 wall=5.7s
+[main 104/175] phase agelfu seed=5 ratio=0.1 hit=74.44% ops/s=142343 evicted=204562 corrupt=0 wall=5.6s
+[main 105/175] phase agelfu_burst seed=5 ratio=0.1 hit=72.77% ops/s=127792 evicted=217851 corrupt=0 wall=6.3s
+[main 106/175] burst lru5 seed=1 ratio=0.1 hit=58.44% ops/s=125411 evicted=289116 corrupt=0 wall=6.4s
+[main 107/175] burst random seed=1 ratio=0.1 hit=58.01% ops/s=131029 evicted=292524 corrupt=0 wall=6.1s
+[main 108/175] burst lfu seed=1 ratio=0.1 hit=61.40% ops/s=129168 evicted=266057 corrupt=0 wall=6.2s
+[main 109/175] burst lru16 seed=1 ratio=0.1 hit=58.26% ops/s=144580 evicted=290482 corrupt=0 wall=5.5s
+[main 110/175] burst agelfu seed=1 ratio=0.1 hit=64.98% ops/s=148758 evicted=237281 corrupt=0 wall=5.4s
+[main 111/175] burst agelfu_burst seed=1 ratio=0.1 hit=64.39% ops/s=151774 evicted=242058 corrupt=0 wall=5.3s
+[main 112/175] burst agelfu_age seed=1 ratio=0.1 hit=64.28% ops/s=150366 evicted=242974 corrupt=0 wall=5.3s
+[main 113/175] burst lru5 seed=2 ratio=0.1 hit=58.46% ops/s=120457 evicted=288641 corrupt=0 wall=6.6s
+[main 114/175] burst lfu seed=2 ratio=0.1 hit=61.29% ops/s=119122 evicted=266601 corrupt=0 wall=6.7s
+[main 115/175] burst random seed=2 ratio=0.1 hit=57.98% ops/s=126755 evicted=292383 corrupt=0 wall=6.3s
+[main 116/175] burst lru16 seed=2 ratio=0.1 hit=58.32% ops/s=120714 evicted=289760 corrupt=0 wall=6.6s
+[main 117/175] burst agelfu seed=2 ratio=0.1 hit=65.11% ops/s=146046 evicted=235930 corrupt=0 wall=5.5s
+[main 118/175] burst agelfu_age seed=2 ratio=0.1 hit=64.44% ops/s=145498 evicted=241234 corrupt=0 wall=5.5s
+[main 119/175] burst agelfu_burst seed=2 ratio=0.1 hit=64.41% ops/s=145711 evicted=241460 corrupt=0 wall=5.5s
+[main 120/175] burst lru5 seed=3 ratio=0.1 hit=58.37% ops/s=142472 evicted=289582 corrupt=0 wall=5.6s
+[main 121/175] burst lfu seed=3 ratio=0.1 hit=61.35% ops/s=146158 evicted=266215 corrupt=0 wall=5.5s
+[main 122/175] burst random seed=3 ratio=0.1 hit=57.94% ops/s=143715 evicted=292890 corrupt=0 wall=5.6s
+[main 123/175] burst lru16 seed=3 ratio=0.1 hit=58.28% ops/s=129873 evicted=290290 corrupt=0 wall=6.2s
+[main 124/175] burst agelfu seed=3 ratio=0.1 hit=65.09% ops/s=130726 evicted=236252 corrupt=0 wall=6.1s
+[main 125/175] burst agelfu_age seed=3 ratio=0.1 hit=64.74% ops/s=139609 evicted=239031 corrupt=0 wall=5.7s
+[main 126/175] burst agelfu_burst seed=3 ratio=0.1 hit=64.48% ops/s=148961 evicted=241125 corrupt=0 wall=5.4s
+[main 127/175] burst lru5 seed=4 ratio=0.1 hit=58.36% ops/s=154249 evicted=289631 corrupt=0 wall=5.2s
+[main 128/175] burst lfu seed=4 ratio=0.1 hit=61.49% ops/s=155240 evicted=265393 corrupt=0 wall=5.2s
+[main 129/175] burst random seed=4 ratio=0.1 hit=58.15% ops/s=154247 evicted=291472 corrupt=0 wall=5.2s
+[main 130/175] burst lru16 seed=4 ratio=0.1 hit=58.28% ops/s=147998 evicted=290299 corrupt=0 wall=5.4s
+[main 131/175] burst agelfu seed=4 ratio=0.1 hit=65.14% ops/s=153968 evicted=236028 corrupt=0 wall=5.2s
+[main 132/175] burst agelfu_age seed=4 ratio=0.1 hit=64.47% ops/s=153538 evicted=241421 corrupt=0 wall=5.2s
+[main 133/175] burst agelfu_burst seed=4 ratio=0.1 hit=64.49% ops/s=153638 evicted=241216 corrupt=0 wall=5.2s
+[main 134/175] burst lru5 seed=5 ratio=0.1 hit=58.27% ops/s=148676 evicted=290295 corrupt=0 wall=5.4s
+[main 135/175] burst lfu seed=5 ratio=0.1 hit=61.29% ops/s=147739 evicted=266657 corrupt=0 wall=5.4s
+[main 136/175] burst random seed=5 ratio=0.1 hit=57.98% ops/s=150644 evicted=292582 corrupt=0 wall=5.3s
+[main 137/175] burst lru16 seed=5 ratio=0.1 hit=58.14% ops/s=148033 evicted=291330 corrupt=0 wall=5.4s
+[main 138/175] burst agelfu seed=5 ratio=0.1 hit=64.93% ops/s=147721 evicted=237466 corrupt=0 wall=5.4s
+[main 139/175] burst agelfu_age seed=5 ratio=0.1 hit=64.26% ops/s=147623 evicted=242879 corrupt=0 wall=5.4s
+[main 140/175] burst agelfu_burst seed=5 ratio=0.1 hit=64.53% ops/s=146862 evicted=240659 corrupt=0 wall=5.4s
+[main 141/175] twitter lru5 seed=1 ratio=0.1 hit=33.51% ops/s=123058 evicted=517231 corrupt=0 wall=6.5s
+[main 142/175] twitter random seed=1 ratio=0.1 hit=32.81% ops/s=129077 evicted=522734 corrupt=0 wall=6.2s
+[main 143/175] twitter lfu seed=1 ratio=0.1 hit=33.50% ops/s=124189 evicted=517801 corrupt=0 wall=6.4s
+[main 144/175] twitter lru16 seed=1 ratio=0.1 hit=33.59% ops/s=120908 evicted=516606 corrupt=0 wall=6.6s
+[main 145/175] twitter agelfu seed=1 ratio=0.1 hit=34.90% ops/s=129333 evicted=506998 corrupt=0 wall=6.2s
+[main 146/175] twitter agelfu_age seed=1 ratio=0.1 hit=34.95% ops/s=127499 evicted=506461 corrupt=0 wall=6.3s
+[main 147/175] twitter agelfu_burst seed=1 ratio=0.1 hit=33.45% ops/s=126067 evicted=518190 corrupt=0 wall=6.3s
+[main 148/175] twitter lru5 seed=2 ratio=0.1 hit=33.48% ops/s=121275 evicted=517414 corrupt=0 wall=6.6s
+[main 149/175] twitter lfu seed=2 ratio=0.1 hit=34.01% ops/s=127305 evicted=513735 corrupt=0 wall=6.3s
+[main 150/175] twitter random seed=2 ratio=0.1 hit=32.77% ops/s=131888 evicted=523057 corrupt=0 wall=6.1s
+[main 151/175] twitter lru16 seed=2 ratio=0.1 hit=33.57% ops/s=118509 evicted=516720 corrupt=0 wall=6.8s
+[main 152/175] twitter agelfu seed=2 ratio=0.1 hit=34.98% ops/s=125124 evicted=506275 corrupt=0 wall=6.4s
+[main 153/175] twitter agelfu_age seed=2 ratio=0.1 hit=35.21% ops/s=121003 evicted=504423 corrupt=0 wall=6.6s
+[main 154/175] twitter agelfu_burst seed=2 ratio=0.1 hit=33.49% ops/s=118875 evicted=517927 corrupt=0 wall=6.7s
+[main 155/175] twitter lru5 seed=3 ratio=0.1 hit=33.51% ops/s=125051 evicted=517220 corrupt=0 wall=6.4s
+[main 156/175] twitter lfu seed=3 ratio=0.1 hit=33.53% ops/s=124562 evicted=517618 corrupt=0 wall=6.4s
+[main 157/175] twitter random seed=3 ratio=0.1 hit=32.82% ops/s=136631 evicted=522677 corrupt=0 wall=5.9s
+[main 158/175] twitter lru16 seed=3 ratio=0.1 hit=33.59% ops/s=120958 evicted=516618 corrupt=0 wall=6.6s
+[main 159/175] twitter agelfu seed=3 ratio=0.1 hit=35.01% ops/s=126139 evicted=506002 corrupt=0 wall=6.3s
+[main 160/175] twitter agelfu_age seed=3 ratio=0.1 hit=35.07% ops/s=128403 evicted=505549 corrupt=0 wall=6.2s
+[main 161/175] twitter agelfu_burst seed=3 ratio=0.1 hit=33.44% ops/s=131087 evicted=518291 corrupt=0 wall=6.1s
+[main 162/175] twitter lru5 seed=4 ratio=0.1 hit=33.48% ops/s=130994 evicted=517426 corrupt=0 wall=6.1s
+[main 163/175] twitter lfu seed=4 ratio=0.1 hit=33.50% ops/s=130289 evicted=517845 corrupt=0 wall=6.1s
+[main 164/175] twitter random seed=4 ratio=0.1 hit=32.76% ops/s=134205 evicted=523147 corrupt=0 wall=6.0s
+[main 165/175] twitter lru16 seed=4 ratio=0.1 hit=33.63% ops/s=123038 evicted=516257 corrupt=0 wall=6.5s
+[main 166/175] twitter agelfu seed=4 ratio=0.1 hit=34.97% ops/s=127510 evicted=506450 corrupt=0 wall=6.3s
+[main 167/175] twitter agelfu_age seed=4 ratio=0.1 hit=34.96% ops/s=126383 evicted=506448 corrupt=0 wall=6.3s
+[main 168/175] twitter agelfu_burst seed=4 ratio=0.1 hit=33.44% ops/s=125575 evicted=518182 corrupt=0 wall=6.4s
+[main 169/175] twitter lru5 seed=5 ratio=0.1 hit=33.51% ops/s=129152 evicted=517258 corrupt=0 wall=6.2s
+[main 170/175] twitter lfu seed=5 ratio=0.1 hit=33.48% ops/s=128235 evicted=517967 corrupt=0 wall=6.2s
+[main 171/175] twitter random seed=5 ratio=0.1 hit=32.86% ops/s=133379 evicted=522442 corrupt=0 wall=6.0s
+[main 172/175] twitter lru16 seed=5 ratio=0.1 hit=33.56% ops/s=125755 evicted=516824 corrupt=0 wall=6.4s
+[main 173/175] twitter agelfu seed=5 ratio=0.1 hit=34.81% ops/s=135127 evicted=507554 corrupt=0 wall=5.9s
+[main 174/175] twitter agelfu_age seed=5 ratio=0.1 hit=35.01% ops/s=134266 evicted=506071 corrupt=0 wall=6.0s
+[main 175/175] twitter agelfu_burst seed=5 ratio=0.1 hit=33.39% ops/s=134992 evicted=518678 corrupt=0 wall=5.9s
+== main finished in 363s
+[cachesweep 1/120] phase lru5 seed=1 ratio=0.01 hit=39.24% ops/s=154685 evicted=471327 corrupt=0 wall=5.2s
+[cachesweep 2/120] phase agelfu seed=1 ratio=0.01 hit=50.74% ops/s=155300 evicted=393059 corrupt=0 wall=5.2s
+[cachesweep 3/120] phase lfu seed=1 ratio=0.01 hit=48.02% ops/s=155603 evicted=414537 corrupt=0 wall=5.1s
+[cachesweep 4/120] phase lru16 seed=1 ratio=0.01 hit=38.46% ops/s=150036 evicted=476480 corrupt=0 wall=5.3s
+[cachesweep 5/120] phase lru5 seed=2 ratio=0.01 hit=39.48% ops/s=149376 evicted=471004 corrupt=0 wall=5.4s
+[cachesweep 6/120] phase lfu seed=2 ratio=0.01 hit=47.28% ops/s=149551 evicted=420447 corrupt=0 wall=5.3s
+[cachesweep 7/120] phase lru16 seed=2 ratio=0.01 hit=39.01% ops/s=145925 evicted=474167 corrupt=0 wall=5.5s
+[cachesweep 8/120] phase agelfu seed=2 ratio=0.01 hit=49.35% ops/s=148340 evicted=403988 corrupt=0 wall=5.4s
+[cachesweep 9/120] phase lru5 seed=3 ratio=0.01 hit=39.45% ops/s=158225 evicted=471415 corrupt=0 wall=5.1s
+[cachesweep 10/120] phase lfu seed=3 ratio=0.01 hit=47.14% ops/s=161938 evicted=421359 corrupt=0 wall=4.9s
+[cachesweep 11/120] phase lru16 seed=3 ratio=0.01 hit=38.88% ops/s=155826 evicted=475688 corrupt=0 wall=5.1s
+[cachesweep 12/120] phase agelfu seed=3 ratio=0.01 hit=49.29% ops/s=161717 evicted=404539 corrupt=0 wall=4.9s
+[cachesweep 13/120] phase lru5 seed=4 ratio=0.01 hit=39.52% ops/s=157863 evicted=470138 corrupt=0 wall=5.1s
+[cachesweep 14/120] phase lfu seed=4 ratio=0.01 hit=47.62% ops/s=159479 evicted=417558 corrupt=0 wall=5.0s
+[cachesweep 15/120] phase agelfu seed=4 ratio=0.01 hit=49.45% ops/s=159281 evicted=403064 corrupt=0 wall=5.0s
+[cachesweep 16/120] phase lru16 seed=4 ratio=0.01 hit=38.62% ops/s=155880 evicted=474542 corrupt=0 wall=5.1s
+[cachesweep 17/120] phase lru5 seed=5 ratio=0.01 hit=39.33% ops/s=162029 evicted=471749 corrupt=0 wall=4.9s
+[cachesweep 18/120] phase agelfu seed=5 ratio=0.01 hit=49.17% ops/s=162958 evicted=405425 corrupt=0 wall=4.9s
+[cachesweep 19/120] phase lfu seed=5 ratio=0.01 hit=47.27% ops/s=163186 evicted=420368 corrupt=0 wall=4.9s
+[cachesweep 20/120] phase lru16 seed=5 ratio=0.01 hit=38.35% ops/s=158442 evicted=476682 corrupt=0 wall=5.0s
+[cachesweep 21/120] phase lru5 seed=1 ratio=0.05 hit=60.95% ops/s=160846 evicted=310746 corrupt=0 wall=5.0s
+[cachesweep 22/120] phase lfu seed=1 ratio=0.05 hit=65.59% ops/s=160339 evicted=275155 corrupt=0 wall=5.0s
+[cachesweep 23/120] phase agelfu seed=1 ratio=0.05 hit=67.49% ops/s=160996 evicted=260076 corrupt=0 wall=5.0s
+[cachesweep 24/120] phase lru16 seed=1 ratio=0.05 hit=60.48% ops/s=155513 evicted=314370 corrupt=0 wall=5.1s
+[cachesweep 25/120] phase lru5 seed=2 ratio=0.05 hit=60.88% ops/s=148121 evicted=311474 corrupt=0 wall=5.4s
+[cachesweep 26/120] phase lfu seed=2 ratio=0.05 hit=65.41% ops/s=152783 evicted=276653 corrupt=0 wall=5.2s
+[cachesweep 27/120] phase agelfu seed=2 ratio=0.05 hit=67.58% ops/s=151989 evicted=259416 corrupt=0 wall=5.3s
+[cachesweep 28/120] phase lru16 seed=2 ratio=0.05 hit=60.53% ops/s=147604 evicted=314034 corrupt=0 wall=5.4s
+[cachesweep 29/120] phase lru5 seed=3 ratio=0.05 hit=60.90% ops/s=158211 evicted=311068 corrupt=0 wall=5.1s
+[cachesweep 30/120] phase lru16 seed=3 ratio=0.05 hit=60.51% ops/s=156342 evicted=314093 corrupt=0 wall=5.1s
+[cachesweep 31/120] phase lfu seed=3 ratio=0.05 hit=65.42% ops/s=159825 evicted=276626 corrupt=0 wall=5.0s
+[cachesweep 32/120] phase agelfu seed=3 ratio=0.05 hit=67.56% ops/s=159585 evicted=259533 corrupt=0 wall=5.0s
+[cachesweep 33/120] phase lru5 seed=4 ratio=0.05 hit=60.98% ops/s=160982 evicted=310371 corrupt=0 wall=5.0s
+[cachesweep 34/120] phase lfu seed=4 ratio=0.05 hit=65.42% ops/s=162919 evicted=276503 corrupt=0 wall=4.9s
+[cachesweep 35/120] phase agelfu seed=4 ratio=0.05 hit=68.01% ops/s=163212 evicted=255972 corrupt=0 wall=4.9s
+[cachesweep 36/120] phase lru16 seed=4 ratio=0.05 hit=60.70% ops/s=160149 evicted=312593 corrupt=0 wall=5.0s
+[cachesweep 37/120] phase lru5 seed=5 ratio=0.05 hit=60.95% ops/s=161900 evicted=310670 corrupt=0 wall=4.9s
+[cachesweep 38/120] phase agelfu seed=5 ratio=0.05 hit=67.19% ops/s=162663 evicted=262448 corrupt=0 wall=4.9s
+[cachesweep 39/120] phase lfu seed=5 ratio=0.05 hit=66.43% ops/s=163181 evicted=268537 corrupt=0 wall=4.9s
+[cachesweep 40/120] phase lru16 seed=5 ratio=0.05 hit=60.32% ops/s=159289 evicted=315555 corrupt=0 wall=5.0s
+[cachesweep 41/120] phase lru5 seed=1 ratio=0.2 hit=78.39% ops/s=160796 evicted=172888 corrupt=0 wall=5.0s
+[cachesweep 42/120] phase lfu seed=1 ratio=0.2 hit=79.53% ops/s=161376 evicted=163836 corrupt=0 wall=5.0s
+[cachesweep 43/120] phase agelfu seed=1 ratio=0.2 hit=80.83% ops/s=160391 evicted=153480 corrupt=0 wall=5.0s
+[cachesweep 44/120] phase lru16 seed=1 ratio=0.2 hit=78.29% ops/s=155987 evicted=173620 corrupt=0 wall=5.1s
+[cachesweep 45/120] phase lru5 seed=2 ratio=0.2 hit=78.28% ops/s=147265 evicted=173691 corrupt=0 wall=5.4s
+[cachesweep 46/120] phase lru16 seed=2 ratio=0.2 hit=78.65% ops/s=144883 evicted=170830 corrupt=0 wall=5.5s
+[cachesweep 47/120] phase lfu seed=2 ratio=0.2 hit=79.52% ops/s=148781 evicted=163974 corrupt=0 wall=5.4s
+[cachesweep 48/120] phase agelfu seed=2 ratio=0.2 hit=80.92% ops/s=148883 evicted=152766 corrupt=0 wall=5.4s
+[cachesweep 49/120] phase lru5 seed=3 ratio=0.2 hit=78.18% ops/s=162057 evicted=174508 corrupt=0 wall=4.9s
+[cachesweep 50/120] phase lfu seed=3 ratio=0.2 hit=79.49% ops/s=163841 evicted=164174 corrupt=0 wall=4.9s
+[cachesweep 51/120] phase lru16 seed=3 ratio=0.2 hit=78.31% ops/s=157944 evicted=173533 corrupt=0 wall=5.1s
+[cachesweep 52/120] phase agelfu seed=3 ratio=0.2 hit=80.75% ops/s=163127 evicted=154145 corrupt=0 wall=4.9s
+[cachesweep 53/120] phase lru5 seed=4 ratio=0.2 hit=78.08% ops/s=164473 evicted=175314 corrupt=0 wall=4.9s
+[cachesweep 54/120] phase lfu seed=4 ratio=0.2 hit=79.50% ops/s=163710 evicted=164099 corrupt=0 wall=4.9s
+[cachesweep 55/120] phase agelfu seed=4 ratio=0.2 hit=80.85% ops/s=163890 evicted=153302 corrupt=0 wall=4.9s
+[cachesweep 56/120] phase lru16 seed=4 ratio=0.2 hit=78.42% ops/s=158553 evicted=172581 corrupt=0 wall=5.0s
+[cachesweep 57/120] phase lru5 seed=5 ratio=0.2 hit=78.10% ops/s=162807 evicted=175176 corrupt=0 wall=4.9s
+[cachesweep 58/120] phase lfu seed=5 ratio=0.2 hit=79.47% ops/s=163550 evicted=164376 corrupt=0 wall=4.9s
+[cachesweep 59/120] phase agelfu seed=5 ratio=0.2 hit=80.79% ops/s=163333 evicted=153766 corrupt=0 wall=4.9s
+[cachesweep 60/120] phase lru16 seed=5 ratio=0.2 hit=78.47% ops/s=158490 evicted=172206 corrupt=0 wall=5.0s
+[cachesweep 61/120] twitter lru5 seed=1 ratio=0.01 hit=20.01% ops/s=128581 evicted=622769 corrupt=0 wall=6.2s
+[cachesweep 62/120] twitter lfu seed=1 ratio=0.01 hit=18.33% ops/s=126430 evicted=636809 corrupt=0 wall=6.3s
+[cachesweep 63/120] twitter lru16 seed=1 ratio=0.01 hit=19.84% ops/s=126243 evicted=624214 corrupt=0 wall=6.3s
+[cachesweep 64/120] twitter agelfu seed=1 ratio=0.01 hit=18.40% ops/s=126024 evicted=636276 corrupt=0 wall=6.3s
+[cachesweep 65/120] twitter lru5 seed=2 ratio=0.01 hit=20.01% ops/s=143687 evicted=622738 corrupt=0 wall=5.6s
+[cachesweep 66/120] twitter lfu seed=2 ratio=0.01 hit=18.32% ops/s=143452 evicted=636966 corrupt=0 wall=5.6s
+[cachesweep 67/120] twitter lru16 seed=2 ratio=0.01 hit=19.83% ops/s=140741 evicted=624263 corrupt=0 wall=5.7s
+[cachesweep 68/120] twitter agelfu seed=2 ratio=0.01 hit=18.35% ops/s=141666 evicted=636742 corrupt=0 wall=5.6s
+[cachesweep 69/120] twitter lru5 seed=3 ratio=0.01 hit=19.98% ops/s=147593 evicted=623031 corrupt=0 wall=5.4s
+[cachesweep 70/120] twitter lfu seed=3 ratio=0.01 hit=18.30% ops/s=144409 evicted=637080 corrupt=0 wall=5.5s
+[cachesweep 71/120] twitter lru16 seed=3 ratio=0.01 hit=19.85% ops/s=142804 evicted=624106 corrupt=0 wall=5.6s
+[cachesweep 72/120] twitter agelfu seed=3 ratio=0.01 hit=18.34% ops/s=141612 evicted=636769 corrupt=0 wall=5.6s
+[cachesweep 73/120] twitter lru5 seed=4 ratio=0.01 hit=20.00% ops/s=147487 evicted=622892 corrupt=0 wall=5.4s
+[cachesweep 74/120] twitter lfu seed=4 ratio=0.01 hit=18.31% ops/s=145467 evicted=637043 corrupt=0 wall=5.5s
+[cachesweep 75/120] twitter lru16 seed=4 ratio=0.01 hit=19.84% ops/s=143038 evicted=624150 corrupt=0 wall=5.6s
+[cachesweep 76/120] twitter agelfu seed=4 ratio=0.01 hit=18.40% ops/s=145132 evicted=636339 corrupt=0 wall=5.5s
+[cachesweep 77/120] twitter lru5 seed=5 ratio=0.01 hit=20.00% ops/s=137945 evicted=622880 corrupt=0 wall=5.8s
+[cachesweep 78/120] twitter lru16 seed=5 ratio=0.01 hit=19.83% ops/s=138595 evicted=624234 corrupt=0 wall=5.8s
+[cachesweep 79/120] twitter lfu seed=5 ratio=0.01 hit=18.30% ops/s=140125 evicted=637027 corrupt=0 wall=5.7s
+[cachesweep 80/120] twitter agelfu seed=5 ratio=0.01 hit=18.44% ops/s=138678 evicted=636003 corrupt=0 wall=5.8s
+[cachesweep 81/120] twitter lru5 seed=1 ratio=0.05 hit=26.21% ops/s=138071 evicted=574141 corrupt=0 wall=5.8s
+[cachesweep 82/120] twitter lfu seed=1 ratio=0.05 hit=26.96% ops/s=136225 evicted=568557 corrupt=0 wall=5.9s
+[cachesweep 83/120] twitter lru16 seed=1 ratio=0.05 hit=26.25% ops/s=131983 evicted=573845 corrupt=0 wall=6.1s
+[cachesweep 84/120] twitter agelfu seed=1 ratio=0.05 hit=27.47% ops/s=135077 evicted=564568 corrupt=0 wall=5.9s
+[cachesweep 85/120] twitter lru5 seed=2 ratio=0.05 hit=26.24% ops/s=138871 evicted=573935 corrupt=0 wall=5.8s
+[cachesweep 86/120] twitter lru16 seed=2 ratio=0.05 hit=26.24% ops/s=134058 evicted=573905 corrupt=0 wall=6.0s
+[cachesweep 87/120] twitter lfu seed=2 ratio=0.05 hit=27.01% ops/s=137054 evicted=567984 corrupt=0 wall=5.8s
+[cachesweep 88/120] twitter agelfu seed=2 ratio=0.05 hit=27.56% ops/s=137004 evicted=563691 corrupt=0 wall=5.8s
+[cachesweep 89/120] twitter lru5 seed=3 ratio=0.05 hit=26.20% ops/s=136700 evicted=574264 corrupt=0 wall=5.9s
+[cachesweep 90/120] twitter lfu seed=3 ratio=0.05 hit=27.00% ops/s=134662 evicted=568163 corrupt=0 wall=5.9s
+[cachesweep 91/120] twitter lru16 seed=3 ratio=0.05 hit=26.24% ops/s=130501 evicted=573890 corrupt=0 wall=6.1s
+[cachesweep 92/120] twitter agelfu seed=3 ratio=0.05 hit=27.59% ops/s=132577 evicted=563525 corrupt=0 wall=6.0s
+[cachesweep 93/120] twitter lru5 seed=4 ratio=0.05 hit=26.21% ops/s=133867 evicted=574112 corrupt=0 wall=6.0s
+[cachesweep 94/120] twitter lfu seed=4 ratio=0.05 hit=26.97% ops/s=135935 evicted=568328 corrupt=0 wall=5.9s
+[cachesweep 95/120] twitter lru16 seed=4 ratio=0.05 hit=26.26% ops/s=132329 evicted=573733 corrupt=0 wall=6.0s
+[cachesweep 96/120] twitter agelfu seed=4 ratio=0.05 hit=27.58% ops/s=135808 evicted=563726 corrupt=0 wall=5.9s
+[cachesweep 97/120] twitter lru5 seed=5 ratio=0.05 hit=26.22% ops/s=134643 evicted=574058 corrupt=0 wall=5.9s
+[cachesweep 98/120] twitter lfu seed=5 ratio=0.05 hit=27.01% ops/s=134437 evicted=568107 corrupt=0 wall=6.0s
+[cachesweep 99/120] twitter lru16 seed=5 ratio=0.05 hit=26.20% ops/s=130626 evicted=574233 corrupt=0 wall=6.1s
+[cachesweep 100/120] twitter agelfu seed=5 ratio=0.05 hit=27.55% ops/s=135203 evicted=563855 corrupt=0 wall=5.9s
+[cachesweep 101/120] twitter lru5 seed=1 ratio=0.2 hit=46.26% ops/s=135417 evicted=418092 corrupt=0 wall=5.9s
+[cachesweep 102/120] twitter lfu seed=1 ratio=0.2 hit=44.11% ops/s=136759 evicted=436209 corrupt=0 wall=5.8s
+[cachesweep 103/120] twitter lru16 seed=1 ratio=0.2 hit=46.65% ops/s=131938 evicted=415096 corrupt=0 wall=6.1s
+[cachesweep 104/120] twitter agelfu seed=1 ratio=0.2 hit=45.99% ops/s=135432 evicted=421346 corrupt=0 wall=5.9s
+[cachesweep 105/120] twitter lru5 seed=2 ratio=0.2 hit=46.24% ops/s=130851 evicted=418280 corrupt=0 wall=6.1s
+[cachesweep 106/120] twitter lru16 seed=2 ratio=0.2 hit=46.71% ops/s=121580 evicted=414623 corrupt=0 wall=6.6s
+[cachesweep 107/120] twitter lfu seed=2 ratio=0.2 hit=42.95% ops/s=125345 evicted=444969 corrupt=0 wall=6.4s
+[cachesweep 108/120] twitter agelfu seed=2 ratio=0.2 hit=46.30% ops/s=126226 evicted=418819 corrupt=0 wall=6.3s
+[cachesweep 109/120] twitter lru5 seed=3 ratio=0.2 hit=46.30% ops/s=133755 evicted=417852 corrupt=0 wall=6.0s
+[cachesweep 110/120] twitter lfu seed=3 ratio=0.2 hit=42.97% ops/s=134745 evicted=444831 corrupt=0 wall=5.9s
+[cachesweep 111/120] twitter lru16 seed=3 ratio=0.2 hit=46.64% ops/s=129888 evicted=415078 corrupt=0 wall=6.2s
+[cachesweep 112/120] twitter agelfu seed=3 ratio=0.2 hit=46.02% ops/s=134794 evicted=421143 corrupt=0 wall=5.9s
+[cachesweep 113/120] twitter lru5 seed=4 ratio=0.2 hit=46.20% ops/s=137329 evicted=418656 corrupt=0 wall=5.8s
+[cachesweep 114/120] twitter lfu seed=4 ratio=0.2 hit=42.98% ops/s=136015 evicted=444700 corrupt=0 wall=5.9s
+[cachesweep 115/120] twitter agelfu seed=4 ratio=0.2 hit=46.07% ops/s=136332 evicted=420763 corrupt=0 wall=5.9s
+[cachesweep 116/120] twitter lru16 seed=4 ratio=0.2 hit=46.65% ops/s=131512 evicted=415084 corrupt=0 wall=6.1s
+[cachesweep 117/120] twitter lru5 seed=5 ratio=0.2 hit=46.26% ops/s=136249 evicted=418134 corrupt=0 wall=5.9s
+[cachesweep 118/120] twitter lfu seed=5 ratio=0.2 hit=42.96% ops/s=136780 evicted=444963 corrupt=0 wall=5.8s
+[cachesweep 119/120] twitter agelfu seed=5 ratio=0.2 hit=46.01% ops/s=137595 evicted=421224 corrupt=0 wall=5.8s
+[cachesweep 120/120] twitter lru16 seed=5 ratio=0.2 hit=46.62% ops/s=133084 evicted=415337 corrupt=0 wall=6.0s
+== cachesweep finished in 219s
+[window 1/30] burst agelfu seed=3 ratio=0.1 hit=64.79% ops/s=151109 evicted=238581 corrupt=0 wall=5.3s
+[window 2/30] burst agelfu seed=4 ratio=0.1 hit=64.82% ops/s=152076 evicted=238659 corrupt=0 wall=5.3s
+[window 3/30] burst agelfu seed=1 ratio=0.1 hit=64.73% ops/s=151125 evicted=239304 corrupt=0 wall=5.3s
+[window 4/30] burst agelfu seed=2 ratio=0.1 hit=64.79% ops/s=150079 evicted=238545 corrupt=0 wall=5.3s
+[window 5/30] burst agelfu seed=2 ratio=0.1 hit=64.95% ops/s=157551 evicted=237157 corrupt=0 wall=5.1s
+[window 6/30] burst agelfu seed=5 ratio=0.1 hit=64.76% ops/s=156726 evicted=238872 corrupt=0 wall=5.1s
+[window 7/30] burst agelfu seed=3 ratio=0.1 hit=65.08% ops/s=158854 evicted=236311 corrupt=0 wall=5.0s
+[window 8/30] burst agelfu seed=1 ratio=0.1 hit=65.04% ops/s=156596 evicted=236821 corrupt=0 wall=5.1s
+[window 9/30] burst agelfu seed=5 ratio=0.1 hit=64.95% ops/s=157662 evicted=237323 corrupt=0 wall=5.1s
+[window 10/30] phase agelfu seed=1 ratio=0.1 hit=74.43% ops/s=163971 evicted=204599 corrupt=0 wall=4.9s
+[window 11/30] phase agelfu seed=2 ratio=0.1 hit=74.40% ops/s=162980 evicted=204878 corrupt=0 wall=4.9s
+[window 12/30] burst agelfu seed=4 ratio=0.1 hit=65.07% ops/s=159398 evicted=236630 corrupt=0 wall=5.0s
+[window 13/30] phase agelfu seed=3 ratio=0.1 hit=74.27% ops/s=164253 evicted=205886 corrupt=0 wall=4.9s
+[window 14/30] phase agelfu seed=4 ratio=0.1 hit=74.22% ops/s=163677 evicted=206348 corrupt=0 wall=4.9s
+[window 15/30] phase agelfu seed=1 ratio=0.1 hit=74.33% ops/s=163871 evicted=205410 corrupt=0 wall=4.9s
+[window 16/30] phase agelfu seed=5 ratio=0.1 hit=74.25% ops/s=163390 evicted=206020 corrupt=0 wall=4.9s
+[window 17/30] phase agelfu seed=5 ratio=0.1 hit=74.49% ops/s=156586 evicted=204175 corrupt=0 wall=5.1s
+[window 18/30] phase agelfu seed=2 ratio=0.1 hit=74.60% ops/s=156486 evicted=203294 corrupt=0 wall=5.1s
+[window 19/30] phase agelfu seed=3 ratio=0.1 hit=74.32% ops/s=155618 evicted=205481 corrupt=0 wall=5.1s
+[window 20/30] phase agelfu seed=4 ratio=0.1 hit=74.35% ops/s=155585 evicted=205288 corrupt=0 wall=5.1s
+[window 21/30] zipf1.0 agelfu seed=1 ratio=0.1 hit=77.21% ops/s=157650 evicted=182454 corrupt=0 wall=5.1s
+[window 22/30] zipf1.0 agelfu seed=2 ratio=0.1 hit=77.06% ops/s=158840 evicted=183659 corrupt=0 wall=5.0s
+[window 23/30] zipf1.0 agelfu seed=3 ratio=0.1 hit=77.08% ops/s=159083 evicted=183457 corrupt=0 wall=5.0s
+[window 24/30] zipf1.0 agelfu seed=4 ratio=0.1 hit=77.18% ops/s=160433 evicted=182658 corrupt=0 wall=5.0s
+[window 25/30] zipf1.0 agelfu seed=5 ratio=0.1 hit=77.12% ops/s=167223 evicted=183169 corrupt=0 wall=4.8s
+[window 26/30] zipf1.0 agelfu seed=1 ratio=0.1 hit=77.16% ops/s=166976 evicted=182859 corrupt=0 wall=4.8s
+[window 27/30] zipf1.0 agelfu seed=2 ratio=0.1 hit=77.02% ops/s=166065 evicted=183977 corrupt=0 wall=4.8s
+[window 28/30] zipf1.0 agelfu seed=3 ratio=0.1 hit=77.05% ops/s=166788 evicted=183710 corrupt=0 wall=4.8s
+[window 29/30] zipf1.0 agelfu seed=4 ratio=0.1 hit=77.13% ops/s=173865 evicted=183049 corrupt=0 wall=4.6s
+[window 30/30] zipf1.0 agelfu seed=5 ratio=0.1 hit=77.06% ops/s=174023 evicted=183626 corrupt=0 wall=4.6s
+== window finished in 55s
+[concurrency 1/80] lru5 clients=1 seed=1 ops/s=9524 p95=0.205ms hit=65.37% corrupt=0
+[concurrency 2/80] lru16 clients=1 seed=1 ops/s=9090 p95=0.219ms hit=66.48% corrupt=0
+[concurrency 3/80] lfu clients=1 seed=1 ops/s=8895 p95=0.220ms hit=61.67% corrupt=0
+[concurrency 4/80] agelfu clients=1 seed=1 ops/s=9435 p95=0.208ms hit=64.36% corrupt=0
+[concurrency 5/80] lru5 clients=1 seed=2 ops/s=9468 p95=0.209ms hit=66.26% corrupt=0
+[concurrency 6/80] lru16 clients=1 seed=2 ops/s=9404 p95=0.210ms hit=65.45% corrupt=0
+[concurrency 7/80] lfu clients=1 seed=2 ops/s=9169 p95=0.215ms hit=61.65% corrupt=0
+[concurrency 8/80] agelfu clients=1 seed=2 ops/s=9348 p95=0.210ms hit=64.18% corrupt=0
+[concurrency 9/80] lru5 clients=1 seed=3 ops/s=9311 p95=0.215ms hit=66.57% corrupt=0
+[concurrency 10/80] lru16 clients=1 seed=3 ops/s=9141 p95=0.217ms hit=65.23% corrupt=0
+[concurrency 11/80] lfu clients=1 seed=3 ops/s=9212 p95=0.212ms hit=61.52% corrupt=0
+[concurrency 12/80] agelfu clients=1 seed=3 ops/s=9312 p95=0.211ms hit=64.23% corrupt=0
+[concurrency 13/80] lru5 clients=1 seed=4 ops/s=9434 p95=0.209ms hit=66.82% corrupt=0
+[concurrency 14/80] lru16 clients=1 seed=4 ops/s=9386 p95=0.210ms hit=65.42% corrupt=0
+[concurrency 15/80] lfu clients=1 seed=4 ops/s=9046 p95=0.218ms hit=62.28% corrupt=0
+[concurrency 16/80] agelfu clients=1 seed=4 ops/s=9220 p95=0.214ms hit=64.51% corrupt=0
+[concurrency 17/80] lru5 clients=1 seed=5 ops/s=9427 p95=0.213ms hit=66.72% corrupt=0
+[concurrency 18/80] lru16 clients=1 seed=5 ops/s=9375 p95=0.211ms hit=65.83% corrupt=0
+[concurrency 19/80] lfu clients=1 seed=5 ops/s=9148 p95=0.216ms hit=62.15% corrupt=0
+[concurrency 20/80] agelfu clients=1 seed=5 ops/s=9286 p95=0.212ms hit=64.45% corrupt=0
+[concurrency 21/80] lru5 clients=8 seed=1 ops/s=29909 p95=0.433ms hit=51.43% corrupt=0
+[concurrency 22/80] lru16 clients=8 seed=1 ops/s=28784 p95=0.451ms hit=50.96% corrupt=0
+[concurrency 23/80] lfu clients=8 seed=1 ops/s=28767 p95=0.444ms hit=49.39% corrupt=0
+[concurrency 24/80] agelfu clients=8 seed=1 ops/s=30429 p95=0.429ms hit=52.40% corrupt=0
+[concurrency 25/80] lru5 clients=8 seed=2 ops/s=30300 p95=0.426ms hit=51.56% corrupt=0
+[concurrency 26/80] lru16 clients=8 seed=2 ops/s=29477 p95=0.439ms hit=51.18% corrupt=0
+[concurrency 27/80] lfu clients=8 seed=2 ops/s=28996 p95=0.441ms hit=49.11% corrupt=0
+[concurrency 28/80] agelfu clients=8 seed=2 ops/s=29772 p95=0.437ms hit=52.31% corrupt=0
+[concurrency 29/80] lru5 clients=8 seed=3 ops/s=28754 p95=0.448ms hit=50.71% corrupt=0
+[concurrency 30/80] lru16 clients=8 seed=3 ops/s=28760 p95=0.455ms hit=51.47% corrupt=0
+[concurrency 31/80] lfu clients=8 seed=3 ops/s=29413 p95=0.439ms hit=49.41% corrupt=0
+[concurrency 32/80] agelfu clients=8 seed=3 ops/s=30061 p95=0.431ms hit=52.53% corrupt=0
+[concurrency 33/80] lru5 clients=8 seed=4 ops/s=29728 p95=0.434ms hit=51.31% corrupt=0
+[concurrency 34/80] lru16 clients=8 seed=4 ops/s=29117 p95=0.445ms hit=50.90% corrupt=0
+[concurrency 35/80] lfu clients=8 seed=4 ops/s=29074 p95=0.445ms hit=49.33% corrupt=0
+[concurrency 36/80] agelfu clients=8 seed=4 ops/s=29024 p95=0.445ms hit=52.42% corrupt=0
+[concurrency 37/80] lru5 clients=8 seed=5 ops/s=29947 p95=0.433ms hit=51.35% corrupt=0
+[concurrency 38/80] lru16 clients=8 seed=5 ops/s=29192 p95=0.446ms hit=51.15% corrupt=0
+[concurrency 39/80] lfu clients=8 seed=5 ops/s=28559 p95=0.444ms hit=49.21% corrupt=0
+[concurrency 40/80] agelfu clients=8 seed=5 ops/s=29681 p95=0.436ms hit=52.33% corrupt=0
+[concurrency 41/80] lru5 clients=16 seed=1 ops/s=27755 p95=0.887ms hit=42.55% corrupt=0
+[concurrency 42/80] lru16 clients=16 seed=1 ops/s=26461 p95=0.942ms hit=42.75% corrupt=0
+[concurrency 43/80] lfu clients=16 seed=1 ops/s=27395 p95=0.892ms hit=42.10% corrupt=0
+[concurrency 44/80] agelfu clients=16 seed=1 ops/s=28334 p95=0.868ms hit=45.62% corrupt=0
+[concurrency 45/80] lru5 clients=16 seed=2 ops/s=28715 p95=0.851ms hit=43.17% corrupt=0
+[concurrency 46/80] lru16 clients=16 seed=2 ops/s=27854 p95=0.885ms hit=42.91% corrupt=0
+[concurrency 47/80] lfu clients=16 seed=2 ops/s=28563 p95=0.851ms hit=42.55% corrupt=0
+[concurrency 48/80] agelfu clients=16 seed=2 ops/s=27806 p95=0.895ms hit=45.36% corrupt=0
+[concurrency 49/80] lru5 clients=16 seed=3 ops/s=27320 p95=0.889ms hit=43.15% corrupt=0
+[concurrency 50/80] lru16 clients=16 seed=3 ops/s=28331 p95=0.862ms hit=42.68% corrupt=0
+[concurrency 51/80] lfu clients=16 seed=3 ops/s=28265 p95=0.860ms hit=42.64% corrupt=0
+[concurrency 52/80] agelfu clients=16 seed=3 ops/s=28672 p95=0.866ms hit=45.79% corrupt=0
+[concurrency 53/80] lru5 clients=16 seed=4 ops/s=28576 p95=0.851ms hit=43.13% corrupt=0
+[concurrency 54/80] lru16 clients=16 seed=4 ops/s=27782 p95=0.876ms hit=42.83% corrupt=0
+[concurrency 55/80] lfu clients=16 seed=4 ops/s=27184 p95=0.900ms hit=42.28% corrupt=0
+[concurrency 56/80] agelfu clients=16 seed=4 ops/s=28811 p95=0.850ms hit=45.82% corrupt=0
+[concurrency 57/80] lru5 clients=16 seed=5 ops/s=28129 p95=0.856ms hit=42.85% corrupt=0
+[concurrency 58/80] lru16 clients=16 seed=5 ops/s=28309 p95=0.859ms hit=42.78% corrupt=0
+[concurrency 59/80] lfu clients=16 seed=5 ops/s=28377 p95=0.857ms hit=42.93% corrupt=0
+[concurrency 60/80] agelfu clients=16 seed=5 ops/s=28989 p95=0.853ms hit=45.59% corrupt=0
+[concurrency 61/80] lru5 clients=32 seed=1 ops/s=24534 p95=1.897ms hit=30.17% corrupt=0
+[concurrency 62/80] lru16 clients=32 seed=1 ops/s=25522 p95=1.788ms hit=30.23% corrupt=0
+[concurrency 63/80] lfu clients=32 seed=1 ops/s=25194 p95=1.866ms hit=33.05% corrupt=0
+[concurrency 64/80] agelfu clients=32 seed=1 ops/s=26807 p95=1.726ms hit=33.94% corrupt=0
+[concurrency 65/80] lru5 clients=32 seed=2 ops/s=26033 p95=1.747ms hit=30.66% corrupt=0
+[concurrency 66/80] lru16 clients=32 seed=2 ops/s=26080 p95=1.750ms hit=30.11% corrupt=0
+[concurrency 67/80] lfu clients=32 seed=2 ops/s=25353 p95=1.832ms hit=32.95% corrupt=0
+[concurrency 68/80] agelfu clients=32 seed=2 ops/s=26493 p95=1.805ms hit=35.34% corrupt=0
+[concurrency 69/80] lru5 clients=32 seed=3 ops/s=26393 p95=1.727ms hit=30.44% corrupt=0
+[concurrency 70/80] lru16 clients=32 seed=3 ops/s=26111 p95=1.732ms hit=29.95% corrupt=0
+[concurrency 71/80] lfu clients=32 seed=3 ops/s=25877 p95=1.791ms hit=32.50% corrupt=0
+[concurrency 72/80] agelfu clients=32 seed=3 ops/s=26232 p95=1.794ms hit=35.23% corrupt=0
+[concurrency 73/80] lru5 clients=32 seed=4 ops/s=24005 p95=2.009ms hit=30.66% corrupt=0
+[concurrency 74/80] lru16 clients=32 seed=4 ops/s=26221 p95=1.735ms hit=30.21% corrupt=0
+[concurrency 75/80] lfu clients=32 seed=4 ops/s=27031 p95=1.714ms hit=33.14% corrupt=0
+[concurrency 76/80] agelfu clients=32 seed=4 ops/s=26493 p95=1.748ms hit=33.58% corrupt=0
+[concurrency 77/80] lru5 clients=32 seed=5 ops/s=26099 p95=1.727ms hit=30.29% corrupt=0
+[concurrency 78/80] lru16 clients=32 seed=5 ops/s=25501 p95=1.789ms hit=29.87% corrupt=0
+[concurrency 79/80] lfu clients=32 seed=5 ops/s=25681 p95=1.779ms hit=31.97% corrupt=0
+[concurrency 80/80] agelfu clients=32 seed=5 ops/s=27008 p95=1.744ms hit=35.14% corrupt=0
+== concurrency finished in 378s

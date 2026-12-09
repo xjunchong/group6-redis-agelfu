@@ -1,0 +1,37 @@
+# Reference verification record
+
+Every reference in the final report was checked on 8 Dec 2026 against an authoritative record,
+not taken from memory. DOIs were resolved through the Crossref REST API
+(`https://api.crossref.org/works/<doi>`); USENIX papers, which have no DOIs, were checked against
+the `citation_*` metadata on the publisher's own presentation page. The two system references
+(Redis documentation and GitHub Discussion #12340) were fetched directly and are listed
+separately; they are not counted among the 20 peer-reviewed articles.
+
+Corrections made against our earlier draft list: the FIFO-MEP title is longer than first recorded;
+the 2022 size-aware TinyLFU paper (ACM TOS 18(3)) has four authors including O. Eytan; and
+Discussion #12340 records no rejection reason - it ended without an implementation.
+
+| No. | Reference (IEEE) | Verified against |
+|---|---|---|
+| [1] | B. Atikoglu, Y. Xu, E. Frachtenberg, S. Jiang, and M. Paleczny, "Workload analysis of a large-scale key-value store," in Proc. 12th ACM SIGMETRICS/PERFORMANCE Joint Int. Conf. Measurement and Modeling of Computer Systems, London, U.K., 2012, pp. 53–64, doi: 10.1145/2254756.2254766. | Crossref: 10.1145/2254756.2254766 |
+| [2] | J. Yang, Y. Yue, and K. V. Rashmi, "A large-scale analysis of hundreds of in-memory key-value cache clusters at Twitter," ACM Trans. Storage, vol. 17, no. 3, pp. 1–35, 2021, doi: 10.1145/3468521. | Crossref: 10.1145/3468521 |
+| [3] | B. Berg, D. S. Berger, S. McAllister, I. Grosof, S. Gunasekar, J. Lu, M. Uhlar, J. Carrig, N. Beckmann, M. Harchol-Balter, and G. R. Ganger, "The CacheLib caching engine: Design and experiences at scale," in Proc. 14th USENIX Symp. Operating Systems Design and Implementation (OSDI 20), 2020, pp. 753–768. [Online]. Available: https://www.usenix.org/conference/osdi20/presentation/berg | USENIX publisher page |
+| [4] | J. Yang, Y. Yue, and R. Vinayak, "Segcache: A memory-efficient and scalable in-memory key-value cache for small objects," in Proc. 18th USENIX Symp. Networked Systems Design and Implementation (NSDI 21), 2021, pp. 503–518. [Online]. Available: https://www.usenix.org/conference/nsdi21/presentation/yang-juncheng | USENIX publisher page |
+| [5] | E. J. O’Neil, P. E. O’Neil, and G. Weikum, "The LRU-K page replacement algorithm for database disk buffering," in Proc. ACM SIGMOD Int. Conf. Management of Data, Washington, DC, USA, 1993, pp. 297–306, doi: 10.1145/170035.170081. | Crossref: 10.1145/170035.170081 |
+| [6] | S. Jiang and X. Zhang, "LIRS: An efficient low inter-reference recency set replacement policy to improve buffer cache performance," in Proc. ACM SIGMETRICS Int. Conf. Measurement and Modeling of Computer Systems, Marina del Rey, CA, USA, 2002, pp. 31–42, doi: 10.1145/511334.511340. | Crossref: 10.1145/511334.511340 |
+| [7] | N. Megiddo and D. S. Modha, "Outperforming LRU with an adaptive replacement cache algorithm," Computer, vol. 37, no. 4, pp. 58–65, Apr. 2004, doi: 10.1109/MC.2004.1297303. | Crossref: 10.1109/MC.2004.1297303 |
+| [8] | G. Einziger, R. Friedman, and B. Manes, "TinyLFU: A highly efficient cache admission policy," ACM Trans. Storage, vol. 13, no. 4, pp. 1–31, 2017, doi: 10.1145/3149371. | Crossref: 10.1145/3149371 |
+| [9] | J. Yang, Y. Zhang, Z. Qiu, Y. Yue, and R. Vinayak, "FIFO queues are all you need for cache eviction," in Proc. 29th Symp. Operating Systems Principles (SOSP ’23), 2023, pp. 130–149, doi: 10.1145/3600006.3613147. | Crossref: 10.1145/3600006.3613147 |
+| [10] | Y. Zhang, J. Yang, Y. Yue, Y. Vigfusson, and K. V. Rashmi, "SIEVE is simpler than LRU: An efficient turn-key eviction algorithm for web caches," in Proc. 21st USENIX Symp. Networked Systems Design and Implementation (NSDI 24), 2024, pp. 1229–1246. [Online]. Available: https://www.usenix.org/conference/nsdi24/presentation/zhang-yazhuo | USENIX publisher page |
+| [11] | Q. Chen, M. H. M. Al-Araby, Z. Qiu, Z. Chen, R. Vinayak, and J. Yang, "Demystifying and improving lazy promotion in cache eviction," Proc. VLDB Endow., vol. 19, no. 4, pp. 549–562, 2025, doi: 10.14778/3785297.3785299. | Crossref: 10.14778/3785297.3785299 |
+| [12] | G. Einziger, O. Eytan, R. Friedman, and B. Manes, "Adaptive software cache management," in Proc. 19th Int. Middleware Conf., Rennes, France, 2018, pp. 94–106, doi: 10.1145/3274808.3274816. | Crossref: 10.1145/3274808.3274816 |
+| [13] | G. Einziger, O. Eytan, R. Friedman, and B. Manes, "Lightweight robust size aware cache management," ACM Trans. Storage, vol. 18, no. 3, pp. 1–23, 2022, doi: 10.1145/3507920. | Crossref: 10.1145/3507920 |
+| [14] | R. Jia, Y. Gu, C. Wu, J. Li, M. Guo, L. Zhang, Z. Zhang, and H. Zhang, "FIFO-MEP: An efficient multi-eviction-point FIFO cache with stable demotion for burst-oriented access mitigation," in Proc. IEEE Int. Conf. Cluster Computing (CLUSTER), 2025, pp. 1–13, doi: 10.1109/CLUSTER59342.2025.11186495. | Crossref: 10.1109/CLUSTER59342.2025.11186495 |
+| [15] | G. Vietri, L. V. Rodriguez, W. A. Martinez, S. Lyons, J. Liu, R. Rangaswami, M. Zhao, and G. Narasimhan, "Driving cache replacement with ML-based LeCaR," in Proc. 10th USENIX Workshop Hot Topics in Storage and File Systems (HotStorage 18), Boston, MA, USA, 2018. [Online]. Available: https://www.usenix.org/conference/hotstorage18/presentation/vietri | USENIX publisher page |
+| [16] | L. V. Rodriguez, F. Yusuf, S. Lyons, E. Paz, R. Rangaswami, J. Liu, M. Zhao, and G. Narasimhan, "Learning cache replacement with CACHEUS," in Proc. 19th USENIX Conf. File and Storage Technologies (FAST 21), 2021, pp. 341–354. [Online]. Available: https://www.usenix.org/conference/fast21/presentation/rodriguez | USENIX publisher page |
+| [17] | Z. Song, D. S. Berger, K. Li, and W. Lloyd, "Learning relaxed Belady for content distribution network caching," in Proc. 17th USENIX Symp. Networked Systems Design and Implementation (NSDI 20), Santa Clara, CA, USA, 2020, pp. 529–544. [Online]. Available: https://www.usenix.org/conference/nsdi20/presentation/song | USENIX publisher page |
+| [18] | J. Yang, Z. Mao, Y. Yue, and K. V. Rashmi, "GL-Cache: Group-level learning for efficient and high-performance caching," in Proc. 21st USENIX Conf. File and Storage Technologies (FAST 23), Santa Clara, CA, USA, 2023, pp. 115–134. [Online]. Available: https://www.usenix.org/conference/fast23/presentation/yang-juncheng | USENIX publisher page |
+| [19] | Q. Wang, C. Xu, W. Zhou, J. Fang, Y. Xiong, and Z. Niu, "Rethinking cache eviction: Low-overhead and precise learning-based design," ACM Trans. Comput. Syst., vol. 44, no. 4, pp. 1–28, 2026, doi: 10.1145/3839232. | Crossref: 10.1145/3839232 |
+| [20] | B. F. Cooper, A. Silberstein, E. Tam, R. Ramakrishnan, and R. Sears, "Benchmarking cloud serving systems with YCSB," in Proc. 1st ACM Symp. Cloud Computing (SoCC ’10), Indianapolis, IN, USA, 2010, pp. 143–154, doi: 10.1145/1807128.1807152. | Crossref: 10.1145/1807128.1807152 |
+| [21] | Redis Ltd., "Key eviction," Redis Documentation. [Online]. Available: https://redis.io/docs/latest/develop/reference/eviction/ (accessed Dec. 8, 2026). | Fetched page (title, date, author handle); system reference, not peer reviewed |
+| [22] | vlasky, "New eviction policy: FIFO with lazy promotion and quick demotion," redis/redis GitHub Discussions, no. 12340, Jun. 24, 2023. [Online]. Available: https://github.com/redis/redis/discussions/12340 (accessed Dec. 8, 2026). | Fetched page (title, date, author handle); system reference, not peer reviewed |

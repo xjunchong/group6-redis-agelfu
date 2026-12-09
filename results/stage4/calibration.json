@@ -1,0 +1,6 @@
+{
+  "empty": 929800,
+  "per_key": 171.16608,
+  "value_size": 100,
+  "redis": "Redis server v=7.2.17 sha=83937c51:1 malloc=jemalloc-5.3.0 bits=64 build=c44e52ab1def324d"
+}

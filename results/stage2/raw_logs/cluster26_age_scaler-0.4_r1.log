@@ -1,0 +1,4 @@
+scaler: 0.400000
+[32m[INFO]  12-08-2026 17:15:13 cli_parser.c:517  (tid=139441726066432): trace path: /mnt/c/Users/User/seg2102_dl/traces/cluster26.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath cluster26.oracleGeneral.zst.cachesim, 12 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, age, eviction-params: scaler=0.4, ignore object size
+[0m/mnt/c/Users/User/seg2102_dl/traces/cluster26.oracleGeneral.zst AGE-0.400000 cache size   122310,        156594627 req, miss ratio 0.0789, throughput 1.50 MQPS, promotion 9733719
+wall=149.440977006
