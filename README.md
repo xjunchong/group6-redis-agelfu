@@ -2,7 +2,7 @@
 
 Code, raw data and scripts for the SEG2102 (Database Management Systems) final assessment of Group 6, Sunway University:
 
-> **Evaluating and Improving Cache Eviction Policies in Redis under Changing Workloads**
+> **Evaluating and Improving Cache Eviction Policies in Redis under Changing Workloads**<br>
 > Chong Xiang Jun (25026063), Choong Yuk Kit (25049321), Ong Wei Chuan (25038423)
 
 We add one eviction policy, `allkeys-agelfu`, to Redis 7.2.17. It keeps the existing `allkeys-lfu` machinery and adds two things:
