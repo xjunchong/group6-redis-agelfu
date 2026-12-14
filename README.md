@@ -52,8 +52,6 @@ docs/REFERENCES_VERIFIED.md           how each of the 20 references was verified
 | Analysis | Python 3.13 with numpy, scipy, pandas, matplotlib (any recent versions) |
 | Topology | One redis-server per run on 127.0.0.1, no persistence (`--save "" --appendonly no`) |
 
-> **Note:** `benchmarks/workloads.py` uses Python 3.14's built-in `compression.zstd` module to read the Twitter `.zst` trace. If you are on Python 3.12/3.13, synthetic workloads (`zipf08`, `zipf10`, `shift`, `burst`) still work without `zstd`.
-
 ## Step-by-step execution and reproduction
 
 ### 0. Prerequisites (Linux or WSL2)
