@@ -55,6 +55,12 @@ docs/REFERENCES_VERIFIED.md           how each of the 20 references was verified
 ## Step-by-step execution and reproduction
 
 ### 0. Prerequisites (Linux or WSL2)
+Clone this repository first:
+
+```bash
+git clone https://github.com/xjunchong/group6-redis-agelfu.git
+cd group6-redis-agelfu
+```
 
 ```bash
 sudo apt-get install -y build-essential tcl pkg-config git python3
@@ -234,6 +240,14 @@ Hit ratios from this single fresh run are within 0.6 points of the seed-1 rows i
 **Fig. 6.** Miss ratio, including warm-up, of simulator policies (dashed) and Redis policies (solid) on the same one-million-request Twitter prefix.
 
 ![Fig. 6](figures/fig6_simulator_vs_redis.png)
+
+## Team contributions
+
+| Member | Student ID | Main responsibilities |
+|---|---|---|
+| Chong Xiang Jun | 25026063 | Redis C patch implementation (`allkeys-agelfu`), Tcl test suite, repository packaging |
+| Choong Yuk Kit | 25049321 | Stage 2 simulator reproduction, benchmark harness & workload execution |
+| Ong Wei Chuan | 25038423 | Statistical analysis, figure generation, report writing & verification |
 
 ## Licences and attribution
 
