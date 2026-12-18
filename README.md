@@ -12,12 +12,32 @@ We add one eviction policy, `allkeys-agelfu`, to Redis 7.2.17. It keeps the exis
 
 The two ideas adapt *Delayed FIFO-reinsertion (D-FR)* and *Age-Guided Eviction (AGE)* from Chen et al., PVLDB 19(4), 2025 [doi:10.14778/3785297.3785299](https://doi.org/10.14778/3785297.3785299). No per-key memory is added: `sizeof(robj)` stays 16 bytes, and a compile-time assert checks this.
 
-**Quick links:** [Repository contents](#repository-contents) · [Execution and reproduction](#step-by-step-execution-and-reproduction) · [Execution evidence (screenshots)](#execution-evidence-and-verification-screenshots) · [Key results and figures](#key-experimental-results-and-figures) · [Licences](#licences-and-attribution)
+**Quick links:** [Code demonstration video](#code-demonstration-video) · [Repository contents](#repository-contents) · [Execution and reproduction](#step-by-step-execution-and-reproduction) · [Execution evidence (screenshots)](#execution-evidence-and-verification-screenshots) · [Key results and figures](#key-experimental-results-and-figures) · [Licences](#licences-and-attribution)
 
 See [`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md) for a plain-English description of every change.
 
 ## Repository contents
 
+## Code demonstration video
+
+A full narrated walkthrough (8 min 43 s, with subtitles) showing the environment, patch application, build, unit tests, Stage 2 simulator reproduction, live `allkeys-agelfu` Redis run, statistical analysis, and stored results on our test machine:
+
+[![SEG2102 Group 6 — Code Demonstration](https://img.youtube.com/vi/TVY3pOGNgwE/maxresdefault.jpg)](https://youtu.be/TVY3pOGNgwE)
+
+**Watch on YouTube:** https://youtu.be/TVY3pOGNgwE
+
+| Timestamp | Section | Presenter |
+|---|---|---|
+| [0:00](https://youtu.be/TVY3pOGNgwE?t=0) | Title and overview | Chong Xiang Jun |
+| [0:22](https://youtu.be/TVY3pOGNgwE?t=22) | 1. Experimental environment (WSL2, Ubuntu 26.04, gcc 15.2, Redis 7.2.17) | Chong Xiang Jun |
+| [1:09](https://youtu.be/TVY3pOGNgwE?t=69) | 2. Patching and building `allkeys-agelfu` (`sizeof(robj) == 16` bytes) | Chong Xiang Jun |
+| [2:54](https://youtu.be/TVY3pOGNgwE?t=174) | 3. Correctness tests (8 new Tcl tests + 80 stock Redis tests) | Chong Xiang Jun |
+| [3:55](https://youtu.be/TVY3pOGNgwE?t=235) | 4. Reproducing the base paper (libCacheSim, 33 published values, Twitter traces) | Choong Yuk Kit |
+| [5:04](https://youtu.be/TVY3pOGNgwE?t=304) | 5. `allkeys-agelfu` inside a running Redis server & burst-workload harness | Choong Yuk Kit |
+| [6:31](https://youtu.be/TVY3pOGNgwE?t=391) | 6. Statistics, tables and figures (405 runs, Tables II–IV) | Ong Wei Chuan |
+| [7:24](https://youtu.be/TVY3pOGNgwE?t=444) | Key results (Fig. 2 & Fig. 5) | Ong Wei Chuan |
+| [7:57](https://youtu.be/TVY3pOGNgwE?t=477) | 7. Stored results integrity (405 runs, 0 corrupted values, harness log) | Choong Yuk Kit |
+| [8:33](https://youtu.be/TVY3pOGNgwE?t=513) | Outro and repository link | Ong Wei Chuan |
 ```
 patches/redis-7.2.17-agelfu.patch     the change, as a unified diff against Redis 7.2.17 (5 files, +100/-2 lines)
 scripts/apply_agelfu_patch.py         applies the same edits without git; refuses to half-apply
