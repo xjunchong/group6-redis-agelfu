@@ -16,8 +16,6 @@ The two ideas adapt *Delayed FIFO-reinsertion (D-FR)* and *Age-Guided Eviction (
 
 See [`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md) for a plain-English description of every change.
 
-## Repository contents
-
 ## Code demonstration video
 
 A full narrated walkthrough (8 min 43 s, with subtitles) showing the environment, patch application, build, unit tests, Stage 2 simulator reproduction, live `allkeys-agelfu` Redis run, statistical analysis, and stored results on our test machine:
@@ -38,6 +36,9 @@ A full narrated walkthrough (8 min 43 s, with subtitles) showing the environment
 | [7:24](https://youtu.be/TVY3pOGNgwE?t=444) | Key results (Fig. 2 & Fig. 5) | Ong Wei Chuan |
 | [7:57](https://youtu.be/TVY3pOGNgwE?t=477) | 7. Stored results integrity (405 runs, 0 corrupted values, harness log) | Choong Yuk Kit |
 | [8:33](https://youtu.be/TVY3pOGNgwE?t=513) | Outro and repository link | Ong Wei Chuan |
+
+## Repository contents
+
 ```
 patches/redis-7.2.17-agelfu.patch     the change, as a unified diff against Redis 7.2.17 (5 files, +100/-2 lines)
 scripts/apply_agelfu_patch.py         applies the same edits without git; refuses to half-apply
