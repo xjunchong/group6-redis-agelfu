@@ -1,5 +1,5 @@
-"""Fig. 1 of the report: (a) research methodology pipeline and
-(b) where allkeys-agelfu hooks into Redis 7.2.17.
+"""Fig. 1 of the report: (a) our research steps and (b) how allkeys-agelfu
+works inside Redis 7.2.17. Drawn as a plain black-and-white flowchart.
 
 Usage: python scripts/draw_methodology_flowchart.py [figures]
 Writes fig1_methodology_architecture.png (300 DPI) and .pdf.
@@ -10,92 +10,112 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+from matplotlib.patches import FancyBboxPatch, Polygon, Rectangle
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "figures")
-plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "DejaVu Serif"],
-                     "font.size": 7})
+plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "DejaVu Sans"]})
 
-INK = "#1f1f1f"
-FILL = {"step": "#eef3fb", "ours": "#ebe6fb", "redis": "#f4f4f4", "decide": "#fff4d6", "out": "#e8f6ee"}
-EDGE = {"step": "#257de0", "ours": "#6a4ce2", "redis": "#7a7a7a", "decide": "#c98a00", "out": "#008a17"}
-
-
-def box(ax, x, y, w, h, text, kind="step", bold=False):
-    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.012,rounding_size=0.02",
-                                fc=FILL[kind], ec=EDGE[kind], lw=0.9))
-    ax.text(x, y, text, ha="center", va="center", color=INK, fontsize=6.6,
-            fontweight="bold" if bold else "normal", linespacing=1.25)
+FS = 6.4          # text size in the shapes
+LW = 0.7          # line width
+SHADE = "#d9d9d9"  # boxes for code we added
 
 
-def arrow(ax, p, q, label=None, lpos=0.5, dx=0.0, dy=0.0):
-    ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=7, lw=0.8, color=INK,
-                                 shrinkA=0, shrinkB=0))
+def rect(ax, x, y, w, h, text, shaded=False):
+    ax.add_patch(Rectangle((x - w / 2, y - h / 2), w, h, fc=SHADE if shaded else "white", ec="black", lw=LW))
+    ax.text(x, y, text, ha="center", va="center", fontsize=FS, linespacing=1.2)
+
+
+def oval(ax, x, y, w, h, text):
+    ax.add_patch(FancyBboxPatch((x - w / 2 + h / 2, y - h / 2), w - h, h,
+                                boxstyle="round,pad=0,rounding_size=%f" % (h / 2), fc="white", ec="black", lw=LW))
+    ax.text(x, y, text, ha="center", va="center", fontsize=FS)
+
+
+def diamond(ax, x, y, w, h, text, shaded=False):
+    ax.add_patch(Polygon([(x, y + h / 2), (x + w / 2, y), (x, y - h / 2), (x - w / 2, y)], closed=True,
+                         fc=SHADE if shaded else "white", ec="black", lw=LW))
+    ax.text(x, y, text, ha="center", va="center", fontsize=FS - 0.2, linespacing=1.15)
+
+
+def line(ax, pts, head=True, label=None, lpos=None):
+    """Polyline through pts; arrow head on the last segment."""
+    xs, ys = zip(*pts)
+    if len(pts) > 2:
+        ax.plot(xs[:-1], ys[:-1], color="black", lw=LW, solid_capstyle="butt")
+    ax.annotate("", xy=pts[-1], xytext=pts[-2],
+                arrowprops=dict(arrowstyle="-|>" if head else "-", color="black", lw=LW,
+                                mutation_scale=6, shrinkA=0, shrinkB=0))
     if label:
-        ax.text(p[0] + (q[0] - p[0]) * lpos + dx, p[1] + (q[1] - p[1]) * lpos + dy, label,
-                fontsize=6, color=INK, ha="center", va="center",
-                bbox=dict(fc="white", ec="none", pad=0.4))
+        ax.text(lpos[0], lpos[1], label, fontsize=FS - 0.4, ha="center", va="center")
 
 
-fig, (a, b) = plt.subplots(1, 2, figsize=(7.16, 4.05), gridspec_kw={"width_ratios": [1, 1.18]})
-for ax in (a, b):
-    ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
+fig = plt.figure(figsize=(7.16, 4.05))
+ax = fig.add_axes([0, 0, 1, 1])
+ax.set_xlim(0, 7.16); ax.set_ylim(0, 4.05); ax.set_aspect("equal"); ax.axis("off")
 
-# ---------------- (a) methodology pipeline ----------------
-a.set_title("(a) Research methodology", fontsize=8, pad=4)
-steps = [
-    ("Literature review: 20 peer-reviewed papers\n+ Redis docs and Discussion #12340", "step"),
-    ("Baseline reproduction (Stage 2): libCacheSim,\nTwitter cluster10/26/50, 33 published values", "step"),
-    ("Design + implement allkeys-agelfu\nas a patch to Redis 7.2.17 (C)", "ours"),
-    ("Correctness: stock test suites, 8 new Tcl\ntests, static assert sizeof(robj) = 16", "step"),
-    ("Benchmark harness: 5 workloads x 7 methods\nx 5 seeds, look-aside, value integrity check", "step"),
-    ("Sweeps: cache 1-20%, clients 1-32,\nburst window 0-4096; simulator replay", "step"),
-    ("Analysis: mean +/- SD, paired t-test (Holm),\nWilcoxon; 300-DPI figures; public repo", "out"),
-]
-ys = [0.9 - i * 0.135 for i in range(len(steps))]
-for (t, k), y in zip(steps, ys):
-    box(a, 0.5, y, 0.86, 0.082, t, k)
-for y0, y1 in zip(ys, ys[1:]):
-    arrow(a, (0.5, y0 - 0.053), (0.5, y1 + 0.053))
+# ---------------- (a) research steps ----------------
+ax.text(1.65, 3.93, "(a) Research methodology", ha="center", va="center", fontsize=7.5, fontweight="bold")
+cx, bw, bh = 1.65, 2.75, 0.31
+oval(ax, cx, 3.62, 0.9, 0.22, "Start")
+rect(ax, cx, 3.22, bw, bh, "Step 1: Literature review\n(20 papers, Redis docs)")
+rect(ax, cx, 2.79, bw, bh, "Step 2: Reproduce the paper's results\n(libCacheSim, Twitter cluster10/26/50)")
+rect(ax, cx, 2.36, bw, bh, "Step 3: Implement allkeys-agelfu\n(C patch for Redis 7.2.17)")
+diamond(ax, cx, 1.86, 1.55, 0.48, "Tests pass and\nsizeof(robj) = 16?")
+rect(ax, cx, 1.36, bw, bh, "Step 4: Run benchmarks\n(5 workloads x 7 policies x 5 seeds)")
+rect(ax, cx, 0.93, bw, bh, "Step 5: Analyse results\n(mean ± SD, paired t-test, Wilcoxon)")
+oval(ax, cx, 0.53, 0.9, 0.22, "End")
+for y0, y1 in [(3.51, 3.375), (3.065, 2.945), (2.635, 2.515), (2.205, 2.10), (1.62, 1.515), (1.205, 1.085), (0.775, 0.64)]:
+    line(ax, [(cx, y0), (cx, y1)])
+ax.text(cx + 0.1, 1.565, "Yes", fontsize=FS - 0.4, ha="left", va="center")
+# "No" goes back to step 3
+line(ax, [(cx + 0.775, 1.86), (cx + 1.45, 1.86), (cx + 1.45, 2.36), (cx + bw / 2, 2.36)], label="No",
+     lpos=(cx + 0.98, 1.93))
 
-# ---------------- (b) allkeys-agelfu inside Redis ----------------
-b.set_title("(b) allkeys-agelfu inside Redis (single thread)", fontsize=8, pad=4)
-# read path (left column)
-box(b, 0.25, 0.905, 0.42, 0.085, "GET key  ->  lookupKey()\nagelfu_req_id += 1", "redis")
-box(b, 0.25, 0.765, 0.42, 0.095, "Decay logc by elapsed time\n(ldt counted in seconds)", "ours")
-box(b, 0.25, 0.605, 0.42, 0.12, "Burst table, 1024 slots\nslot = hash & 1023:\nsame key seen within window?", "decide")
-box(b, 0.135, 0.425, 0.19, 0.095, "yes: skip\nLFULogIncr", "ours")
-box(b, 0.37, 0.425, 0.2, 0.095, "no: LFULogIncr,\nrecord req_id", "ours")
-box(b, 0.25, 0.275, 0.42, 0.08, "Always refresh ldt = now (s)", "ours")
-arrow(b, (0.25, 0.862), (0.25, 0.813))
-arrow(b, (0.25, 0.717), (0.25, 0.665))
-arrow(b, (0.17, 0.545), (0.135, 0.473))
-arrow(b, (0.33, 0.545), (0.37, 0.473))
-arrow(b, (0.135, 0.377), (0.2, 0.315))
-arrow(b, (0.37, 0.377), (0.3, 0.315))
+# divider between the two parts
+ax.plot([3.18, 3.18], [0.3, 3.95], color="black", lw=0.4, ls=(0, (3, 3)))
 
-# write / eviction path (right column)
-box(b, 0.75, 0.905, 0.42, 0.085, "SET on miss: used_memory > maxmemory\n-> performEvictions()", "redis")
-box(b, 0.75, 0.765, 0.42, 0.095, "evictionPoolPopulate(): sample\nk = maxmemory-samples keys", "redis")
-box(b, 0.75, 0.605, 0.42, 0.12, "score = 255 - logc\nidle age >= T ?  score += 256\nT = f x keys / (miss x ops/s), >= 2 s", "decide")
-box(b, 0.75, 0.425, 0.42, 0.095, "Insert into 16-entry pool,\nordered by score", "redis")
-box(b, 0.75, 0.275, 0.42, 0.08, "Evict highest score; repeat", "redis")
-arrow(b, (0.75, 0.862), (0.75, 0.813))
-arrow(b, (0.75, 0.717), (0.75, 0.665))
-arrow(b, (0.75, 0.545), (0.75, 0.473))
-arrow(b, (0.75, 0.377), (0.75, 0.315))
-# shared per-key metadata
-box(b, 0.5, 0.095, 0.94, 0.115,
-    "Per-key metadata unchanged: 24-bit robj.lru = 16-bit ldt + 8-bit logc (sizeof(robj) = 16)\n"
-    "Global only: 16 KB burst table + 2 config knobs + 2 INFO counters", "out")
-arrow(b, (0.25, 0.235), (0.35, 0.153))
-arrow(b, (0.75, 0.235), (0.65, 0.153))
+# ---------------- (b) inside Redis ----------------
+ax.text(5.25, 3.93, "(b) allkeys-agelfu inside Redis", ha="center", va="center", fontsize=7.5, fontweight="bold")
+L, R = 4.3, 6.3
+# read path
+ax.text(L, 3.76, "Read path", ha="center", va="center", fontsize=FS, style="italic")
+oval(ax, L, 3.5, 1.2, 0.22, "GET key")
+rect(ax, L, 3.07, 1.6, 0.31, "Decay counter by\nidle time (in seconds)", shaded=True)
+diamond(ax, L, 2.43, 1.3, 0.62, "Same key\nseen in burst\nwindow?", shaded=True)
+rect(ax, 3.65, 1.68, 0.78, 0.31, "Skip counter\nincrease", shaded=True)
+rect(ax, 4.95, 1.68, 0.78, 0.31, "Counter + 1\n(LFULogIncr)")
+rect(ax, L, 1.08, 1.6, 0.31, "Save last access\ntime = now", shaded=True)
+line(ax, [(L, 3.39), (L, 3.225)])
+line(ax, [(L, 2.915), (L, 2.74)])
+line(ax, [(3.65, 2.43), (3.65, 1.835)], label="Yes", lpos=(3.52, 2.25))
+line(ax, [(4.95, 2.43), (4.95, 1.835)], label="No", lpos=(5.07, 2.25))
+line(ax, [(3.65, 1.525), (3.65, 1.38), (L - 0.3, 1.38), (L - 0.3, 1.235)])
+line(ax, [(4.95, 1.525), (4.95, 1.38), (L + 0.3, 1.38), (L + 0.3, 1.235)])
 
-# legend for box kinds
-handles = [plt.Rectangle((0, 0), 1, 1, fc=FILL[k], ec=EDGE[k], lw=0.9) for k in ("step", "redis", "ours", "decide", "out")]
-fig.legend(handles, ["Method step", "Stock Redis code path", "New in this work", "Decision", "Output / invariant"],
-           loc="lower center", ncol=5, frameon=False, fontsize=6.6, bbox_to_anchor=(0.5, -0.005))
-fig.subplots_adjust(left=0.01, right=0.99, top=0.95, bottom=0.07, wspace=0.04)
+# eviction path
+ax.text(R, 3.76, "Eviction path", ha="center", va="center", fontsize=FS, style="italic")
+oval(ax, R, 3.5, 1.4, 0.22, "SET when memory is full")
+rect(ax, R, 3.07, 1.3, 0.31, "Sample keys\n(maxmemory-samples)")
+rect(ax, R, 2.6, 1.3, 0.25, "score = 255 − counter")
+diamond(ax, R, 2.02, 1.2, 0.56, "Idle time ≥ θ ?", shaded=True)
+rect(ax, R, 1.47, 1.2, 0.31, "Add age penalty\n(score + 256)", shaded=True)
+rect(ax, R, 0.92, 1.3, 0.31, "Evict key with the\nhighest score")
+line(ax, [(R, 3.39), (R, 3.225)])
+line(ax, [(R, 2.915), (R, 2.725)])
+line(ax, [(R, 2.475), (R, 2.30)])
+line(ax, [(R, 1.74), (R, 1.625)])
+ax.text(R + 0.1, 1.69, "Yes", fontsize=FS - 0.4, ha="left", va="center")
+line(ax, [(R, 1.315), (R, 1.075)])
+line(ax, [(R + 0.6, 2.02), (7.08, 2.02), (7.08, 0.92), (R + 0.65, 0.92)], label="No", lpos=(6.98, 2.09))
+
+# notes under part (b)
+ax.text(5.25, 0.6, "Per-key size is unchanged: robj stays 16 bytes (24-bit lru field reused)",
+        ha="center", va="center", fontsize=FS - 0.2)
+ax.add_patch(Rectangle((3.62, 0.3), 0.16, 0.1, fc=SHADE, ec="black", lw=LW))
+ax.text(3.83, 0.35, "= added by us", ha="left", va="center", fontsize=FS - 0.2)
+ax.add_patch(Rectangle((4.85, 0.3), 0.16, 0.1, fc="white", ec="black", lw=LW))
+ax.text(5.06, 0.35, "= unchanged Redis code", ha="left", va="center", fontsize=FS - 0.2)
+
 os.makedirs(OUT, exist_ok=True)
 for ext in ("png", "pdf"):
     fig.savefig(os.path.join(OUT, "fig1_methodology_architecture." + ext), dpi=300)

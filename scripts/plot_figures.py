@@ -41,6 +41,15 @@ plt.rcParams.update({"font.family": "serif", "font.size": 8, "axes.titlesize": 8
                      "savefig.dpi": 300, "savefig.bbox": "tight"})
 ONE_COL, TWO_COL = 3.5, 7.16   # IEEE column widths in inches
 
+# Figs. 2 and 5 use a plain spreadsheet-style look: solid bars, thin black
+# outlines, sans-serif text, boxed legend, horizontal grid lines only.
+PLAIN_COL = {"lru5": "#4472c4", "lfu": "#ed7d31", "random": "#a5a5a5", "lru16": "#ffc000",
+             "agelfu": "#5b9bd5", "agelfu_age": "#70ad47", "agelfu_burst": "#264478"}
+PLAIN_RC = {"font.family": "sans-serif", "font.sans-serif": ["Arial", "DejaVu Sans"],
+            "axes.spines.top": True, "axes.spines.right": True, "axes.grid.axis": "y",
+            "grid.color": "#d0d0d0", "legend.fancybox": False, "legend.edgecolor": "black"}
+BASE_RC = {k: plt.rcParams[k] for k in PLAIN_RC}   # restored after each plain figure
+
 
 def ms(series):
     return series.mean(), series.std(ddof=1)
@@ -156,17 +165,18 @@ def save(fig, name):
 
 
 # Fig. 1 — hit ratio per workload, all 7 methods, ±SD error bars
+plt.rcParams.update(PLAIN_RC)
 fig, ax = plt.subplots(figsize=(TWO_COL, 2.4))
 xw = np.arange(len(WL_ORDER)); bw = 0.11
 for i, m in enumerate(ORDER):
-    lab, col, _, hatch = STYLE[m]
-    ax.bar(xw + (i - 3) * bw, hit_tbl.loc[m], bw * 0.9, yerr=hit_sd.loc[m], color=col, hatch=hatch,
-           edgecolor="white", linewidth=0.3, error_kw={"elinewidth": 0.6, "capsize": 1.5}, label=lab)
+    ax.bar(xw + (i - 3) * bw, hit_tbl.loc[m], bw, yerr=hit_sd.loc[m], color=PLAIN_COL[m],
+           edgecolor="black", linewidth=0.3, error_kw={"elinewidth": 0.6, "capsize": 1.5}, label=STYLE[m][0])
 ax.set_xticks(xw, [WL_LABEL[w] for w in WL_ORDER])
-ax.set_ylabel("Hit ratio (%)")
-ax.set_ylim(0, min(100, np.nanmax(hit_tbl.to_numpy()) + 8))  # bars start at zero
-ax.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.28), frameon=False)
+ax.set_xlabel("Workload"); ax.set_ylabel("Hit ratio (%)")
+ax.set_ylim(0, 90)  # bars start at zero
+ax.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.2))
 save(fig, "fig2_hit_ratio_by_workload")
+plt.rcParams.update(BASE_RC)
 
 # Fig. 2 — cache size vs miss ratio (phase shift, Twitter)
 fig, axes = plt.subplots(1, 2, figsize=(TWO_COL, 2.2))
@@ -197,25 +207,26 @@ axes[0].legend(frameon=False)
 save(fig, "fig4_concurrency")
 
 # Fig. 4 — (a) ablation, (b) burst-window sensitivity
+plt.rcParams.update(PLAIN_RC)
 fig, axes = plt.subplots(1, 2, figsize=(TWO_COL, 2.3), gridspec_kw={"width_ratios": [1.6, 1]})
 abl = ["lfu", "agelfu", "agelfu_age", "agelfu_burst"]; bw = 0.2
 for i, m in enumerate(abl):
-    lab, col, _, hatch = STYLE[m]
-    axes[0].bar(xw + (i - 1.5) * bw, hit_tbl.loc[m], bw * 0.9, yerr=hit_sd.loc[m], color=col, hatch=hatch,
-                edgecolor="white", linewidth=0.3, error_kw={"elinewidth": 0.6, "capsize": 1.5}, label=lab)
-axes[0].set_xticks(xw, [WL_LABEL[w] for w in WL_ORDER], rotation=15)
+    axes[0].bar(xw + (i - 1.5) * bw, hit_tbl.loc[m], bw, yerr=hit_sd.loc[m], color=PLAIN_COL[m],
+                edgecolor="black", linewidth=0.3, error_kw={"elinewidth": 0.6, "capsize": 1.5}, label=STYLE[m][0])
+axes[0].set_xticks(xw, ["Zipf\nα=0.8", "Zipf\nα=1.0", "Phase\nshift", "Burst-\ninjected", "Twitter\ncl.50"])
 axes[0].set_ylabel("Hit ratio (%)"); axes[0].set_title("(a) Ablation")
-axes[0].set_ylim(0, min(100, np.nanmax(hit_tbl.loc[abl].to_numpy()) + 8))  # bars start at zero
-axes[0].legend(frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.5, 1.32))
+axes[0].set_ylim(0, 90)  # bars start at zero
+axes[0].legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.2))
 wins = sorted(win_sum.burst_window.unique())
-for w, col, mk in [("burst", "#257de0", "o"), ("phase", "#f47230", "s"), ("zipf1.0", "#00b894", "^")]:
+for w, col, mk in [("burst", "#4472c4", "o"), ("phase", "#ed7d31", "s"), ("zipf1.0", "#70ad47", "^")]:
     d = win_sum[win_sum.workload == w].sort_values("burst_window")
     axes[1].errorbar(range(len(d)), d.hit_mean, yerr=d.hit_sd, color=col, marker=mk, markersize=4,
                      linewidth=1.2, capsize=2, label=WL_LABEL[w])
 axes[1].set_xticks(range(len(wins)), [("0 (off)" if v == 0 else ("500\n(5%, D-FR)" if v == 500 else str(int(v)))) for v in wins])
 axes[1].set_xlabel("agelfu-burst-window (lookups)"); axes[1].set_ylabel("Hit ratio (%)")
-axes[1].set_title("(b) Burst-window sensitivity"); axes[1].legend(frameon=False)
+axes[1].set_title("(b) Burst-window sensitivity"); axes[1].legend(loc="center right")
 save(fig, "fig5_ablation_window")
+plt.rcParams.update(BASE_RC)
 
 # Fig. 5 — simulator vs real Redis on the same Twitter prefix (miss ratio incl. warm-up, like the simulator)
 fig, ax = plt.subplots(figsize=(ONE_COL, 2.4))
