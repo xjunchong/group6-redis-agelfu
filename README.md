@@ -147,6 +147,7 @@ pip install numpy scipy pandas matplotlib
 python scripts/plot_figures.py results/stage4 figures         # summary tables, paired tests, Fig. 2-6
 python scripts/draw_methodology_flowchart.py figures          # Fig. 1
 python scripts/print_report_tables.py results/stage4          # Tables II-IV exactly as in the report
+python scripts/extended_analysis.py results/stage4 figures    # Tables V-VI data and Fig. 7
 ```
 
 ### 6. Stage 2 base-paper reproduction (optional)
