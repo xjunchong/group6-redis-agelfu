@@ -49,13 +49,14 @@ benchmarks/workloads.py               seeded workload generators + Twitter trace
 benchmarks/resp_client.py             dependency-free pipelined RESP2 client
 scripts/plot_figures.py               Stage 4 statistics (paired t-test + Holm, Wilcoxon) and Fig. 2-6
 scripts/print_report_tables.py        prints Tables II-IV of the report from the summary CSVs
+scripts/extended_analysis.py          Tables V–VI and Fig. 7 (effect sizes, per-workload cost)
 scripts/draw_methodology_flowchart.py Fig. 1 (methodology and architecture)
 scripts/stage2/                       libCacheSim reproduction of the base paper (Stage 2)
 results/stage2/                       reproduction: 54 raw simulator logs, CSVs, report
 results/stage3/                       build diff stat, size-check output, stock and new test-suite logs
 results/stage4/                       raw CSVs for all 405 runs (main, cachesweep, window, concurrency),
                                       summary tables, simulator logs, analysis output, STAGE4_REPORT.md
-figures/                              Fig. 1-6, 300 DPI PNG + vector PDF
+figures/                              Fig. 1-7, 300 DPI PNG + vector PDF
 screenshots/                          5 captures of the real commands running on our machine
 docs/HOW_IT_WORKS.md                  design walk-through and limitations
 docs/REFERENCES_VERIFIED.md           how each of the 20 references was verified
@@ -261,6 +262,10 @@ Hit ratios from this single fresh run are within 0.6 points of the seed-1 rows i
 **Fig. 6.** Miss ratio, including warm-up, of simulator policies (dashed) and Redis policies (solid) on the same one-million-request Twitter prefix.
 
 ![Fig. 6](figures/fig6_simulator_vs_redis.png)
+
+**Fig. 7.** Relative miss-ratio reduction of AgeLFU against each baseline at a 10% cache (mean of five paired runs; error bars: 95% CI).
+
+![Fig. 7](figures/fig7_miss_ratio_reduction.png)
 
 ## Team contributions
 
